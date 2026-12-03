@@ -98,6 +98,7 @@
 
 .offer-tile-featured { background: var(--featured-surface); color: var(--featured-ink); border-color: var(--featured-surface); }
 .offer-tile-featured .tile-subtitle { color: var(--featured-muted); }
+.offer-tile-featured .soon-label { color: var(--featured-muted); }
 .offer-tile-featured .tile-icon { background: var(--featured-icon); }
 .offer-tile-featured:hover { background: var(--on-photo); color: var(--featured-ink); }
 @supports (backdrop-filter: blur(1px)) {

@@ -147,10 +147,110 @@ const seminyakButtons: Button[] = [
   },
 ];
 
+/**
+ * Second property — a TEMPLATE example that proves the multi-property flow:
+ * its own slug, its own content, and a per-page theme override (warmer gold +
+ * backdrop base) on top of the same glass system. External links are left as
+ * "Coming soon" placeholders for staff to fill in — real URLs are not invented.
+ *
+ * NOTE: replace the backdrop image and fill in real links/contacts before
+ * publishing this property for real.
+ */
+const ubud: Page = {
+  id: "page-bluekarmaubud",
+  slug: "bluekarmaubud",
+  title: "Blue Karma",
+  subtitle: "Ubud",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "Where the jungle breathes a little slower.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/seminyak.webp", // placeholder — swap for a real Ubud photo
+  footerTitle: "Stay a little closer",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  // Per-page theme override: a warmer champagne-rose accent + deeper base,
+  // to visibly demonstrate that each property can shift palette.
+  themePrimary: "#D8A25A",
+  themeBg: "#1A1410",
+  status: "published",
+  sections: [
+    { key: "featured", label: "A STAY TO REMEMBER", tag: "EXCLUSIVE TO YOU" },
+    { key: "guest", label: "MAKE YOURSELF AT HOME" },
+    { key: "discover", label: "A LITTLE MORE TO DISCOVER" },
+  ],
+  socialLinks: [],
+};
+
+const ubudButtons: Button[] = [
+  {
+    id: "ubud-book-direct",
+    section: "featured",
+    label: "Book Direct & Save More",
+    subtitle: "Your next escape, with exclusive benefits",
+    icon: "calendar",
+    featured: true,
+    sort: 1,
+    active: true, // link to be filled in → renders as "Coming soon"
+  },
+  {
+    // Demonstrates SCHEDULING: starts in the future, so the visibility rule
+    // hides it today. It will appear automatically from the start date.
+    id: "ubud-nyepi-offer",
+    section: "featured",
+    label: "Nyepi Season Offer",
+    subtitle: "A seasonal escape — opens soon",
+    icon: "sparkles",
+    sort: 2,
+    active: true,
+    startsAt: "2027-01-01T00:00:00.000Z",
+  },
+  {
+    id: "ubud-directory",
+    section: "guest",
+    label: "Guest Directory",
+    subtitle: "The little details of your stay",
+    icon: "book",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "ubud-contact",
+    section: "guest",
+    label: "Contact Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "ubud-spa",
+    section: "discover",
+    label: "Jungle Spa",
+    subtitle: "A moment to restore and reconnect",
+    icon: "spa",
+    sort: 1,
+    active: true,
+  },
+  {
+    // Demonstrates the ACTIVE toggle: switched off, so it is hidden without
+    // being deleted. Flip active → true to show it.
+    id: "ubud-magazine",
+    section: "discover",
+    label: "Read Our Magazine",
+    subtitle: "Stories from our world",
+    icon: "magazine",
+    sort: 2,
+    active: false,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
   [seminyak.slug]: { page: seminyak, buttons: seminyakButtons },
+  [ubud.slug]: { page: ubud, buttons: ubudButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
