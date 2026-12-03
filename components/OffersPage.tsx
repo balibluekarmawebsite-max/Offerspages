@@ -15,6 +15,9 @@ export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
   // "Coming soon" tiles point guests to the first contact channel (WhatsApp).
   const contactUrl = page.socialLinks[0]?.url;
 
+  // Running index for the staggered reveal across every tile on the page.
+  let tileIndex = 0;
+
   return (
     <div className="offers-page" style={themeVars}>
       <div className="property-backdrop" aria-hidden="true">
@@ -41,13 +44,18 @@ export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
               {section.tag && <span>{section.tag}</span>}
             </div>
             <div className="tile-list">
-              {buttons.map((button) => (
-                <LinkButton
-                  key={button.id}
-                  button={button}
-                  contactUrl={contactUrl}
-                />
-              ))}
+              {buttons.map((button) => {
+                const i = tileIndex++;
+                return (
+                  <div
+                    key={button.id}
+                    className="reveal-tile"
+                    style={{ ["--i" as string]: i }}
+                  >
+                    <LinkButton button={button} contactUrl={contactUrl} />
+                  </div>
+                );
+              })}
             </div>
           </section>
         ))}

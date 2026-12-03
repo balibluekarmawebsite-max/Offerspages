@@ -22,13 +22,21 @@ export function PageHeader({ page }: { page: Page }) {
     <header className="property-heading">
       {page.logo && (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={page.logo} alt={`${page.title} brand mark`} className="property-mark" />
+        <img
+          src={page.logo}
+          alt={`${page.title} brand mark`}
+          className="property-mark reveal-logo"
+        />
       )}
-      <h1>
+      <h1 className="reveal-up" style={{ ["--d" as string]: "80ms" }}>
         {page.title} <span>{page.subtitle}</span>
       </h1>
-      <div className="heading-rule" />
-      {page.tagline && <p>{page.tagline}</p>}
+      <div className="heading-rule reveal-up" style={{ ["--d" as string]: "140ms" }} />
+      {page.tagline && (
+        <p className="reveal-up" style={{ ["--d" as string]: "200ms" }}>
+          {page.tagline}
+        </p>
+      )}
     </header>
   );
 }
