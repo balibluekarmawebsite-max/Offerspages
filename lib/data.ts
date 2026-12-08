@@ -298,11 +298,155 @@ const ubudButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Village — a Japanese-Balinese sanctuary in Umalas, on the same
+ * template as the others: its own slug, dusk-pool hero, guest-directory
+ * flipbook and links. Mirrors the live Directus row created by
+ * scripts/create-village-page.py.
+ */
+const villageUrl = "https://bluekarmasecrets.dijiwasanctuaries.com/at/bluekarmavillage";
+
+const village: Page = {
+  id: "page-bluekarmavillage",
+  slug: "bluekarmavillage",
+  title: "Blue Karma",
+  subtitle: "Village",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "Where East meets West, and time slows.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/village-pool.webp",
+  footerTitle: "Stay a little closer",
+  status: "published",
+  sections: [
+    { key: "featured", label: "A STAY TO REMEMBER", tag: "EXCLUSIVE TO YOU" },
+    { key: "guest", label: "MAKE YOURSELF AT HOME" },
+    { key: "discover", label: "A LITTLE MORE TO DISCOVER" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmavillage/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmavillage" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/ju3Kq9dEsfYtntKZ6" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361736823" },
+  ],
+};
+
+const villageButtons: Button[] = [
+  // A STAY TO REMEMBER
+  {
+    id: "village-book-direct",
+    section: "featured",
+    label: "Book Direct & Save More",
+    subtitle: "Your next escape, with exclusive benefits",
+    icon: "calendar",
+    url: "https://booking.dijiwasanctuaries.com/en/offers?hotel=TBVU&utm_source=bkroomqr",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "village-limited-deal",
+    section: "featured",
+    label: "Limited Time Deal",
+    subtitle: "Discover our latest exclusive offers",
+    icon: "sparkles",
+    url: "https://booking.dijiwasanctuaries.com/en/offers_promo?hotel=TBVU&room_id=RYV&rt=&utm_source=bkroomqr",
+    sort: 2,
+    active: true,
+  },
+  // MAKE YOURSELF AT HOME
+  {
+    id: "village-directory",
+    section: "guest",
+    label: "Guest Directory",
+    subtitle: "The little details of your stay",
+    icon: "book",
+    url: "/books/guest-directory-village/index.html",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "village-concierge",
+    section: "guest",
+    label: "Mobile Concierge",
+    subtitle: "A personal touch, wherever you are",
+    icon: "concierge",
+    url: "https://bluekarmavillage.gokai.co/",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "village-contact",
+    section: "guest",
+    label: "Contact Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 3,
+    active: true,
+  },
+  {
+    id: "village-website",
+    section: "guest",
+    label: "Visit Our Website",
+    subtitle: "Step inside our Umalas sanctuary",
+    icon: "globe",
+    url: villageUrl,
+    sort: 4,
+    active: true,
+  },
+  // A LITTLE MORE TO DISCOVER
+  {
+    id: "village-hiiragi",
+    section: "discover",
+    label: "Hiiragi Restaurant",
+    subtitle: "Good food. Beautiful moments.",
+    icon: "restaurant",
+    url: `${villageUrl}/facility/hiiragi-restaurant`,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "village-heiwa",
+    section: "discover",
+    label: "Heiwa Spa",
+    subtitle: "A moment to restore and reconnect",
+    icon: "spa",
+    url: `${villageUrl}/facility/heiwa-spa`,
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "village-wellness",
+    section: "discover",
+    label: "Wellness Experiences",
+    subtitle: "Find your own rhythm in Bali",
+    icon: "experiences",
+    url: "https://offers.dijiwasanctuaries.com/at/blue-karma-wellness",
+    sort: 3,
+    active: true,
+  },
+  {
+    id: "village-magazine",
+    section: "discover",
+    label: "Read Our Magazine",
+    subtitle: "Stories from our world",
+    icon: "magazine",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/magazine",
+    sort: 4,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
   [seminyak.slug]: { page: seminyak, buttons: seminyakButtons },
   [ubud.slug]: { page: ubud, buttons: ubudButtons },
+  [village.slug]: { page: village, buttons: villageButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {

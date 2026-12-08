@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest Directory — Blue Karma Village</title>
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --navy:#20233b; --ink:#eef0f7; --muted:#aeb4cf; --gold:#c9a86a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:radial-gradient(1200px 820px at 50% -12%, #2c315a 0%, #20233b 56%, #14162a 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    height:100dvh; display:flex; flex-direction:column; overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  header.bar{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+    padding:16px 16px 4px; text-align:center;
+  }
+  header .title{
+    font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);
+    font-weight:600;
+  }
+  header .title b{color:var(--ink); font-weight:700;}
+  #stage{
+    position:relative; flex:1 1 auto; display:flex; align-items:center; justify-content:center;
+    min-height:0; padding:8px 10px;
+  }
+  #bookwrap{ margin:0 auto; }
+  #book{ margin:0 auto; }
+  #book img{width:100%; height:100%; display:block;}
+  .nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:46px; height:46px; border-radius:50%;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+    color:var(--ink); font-size:24px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    transition:background .2s, transform .15s; z-index:5; user-select:none;
+  }
+  .nav:hover{background:rgba(255,255,255,.2);}
+  .nav:active{transform:translateY(-50%) scale(.93);}
+  .nav.prev{left:12px;} .nav.next{right:12px;}
+  .toolbar{
+    flex:0 0 auto; display:flex; justify-content:center; padding:8px 0 14px;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  }
+  .pill{
+    display:flex; align-items:center; gap:2px;
+    background:rgba(18,20,38,.74); border:1px solid rgba(255,255,255,.12);
+    border-radius:999px; padding:5px 8px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    box-shadow:0 10px 34px rgba(0,0,0,.4);
+  }
+  .pill button, .pill a{
+    appearance:none; border:0; background:transparent; color:var(--ink);
+    width:38px; height:34px; border-radius:999px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; text-decoration:none;
+    font-size:17px; transition:background .15s; user-select:none;
+  }
+  .pill button:hover, .pill a:hover{background:rgba(255,255,255,.13);}
+  .counter{
+    min-width:62px; text-align:center; font-size:13px; color:var(--muted);
+    font-variant-numeric:tabular-nums; padding:0 6px; letter-spacing:.05em;
+  }
+  .sep{width:1px; height:20px; background:rgba(255,255,255,.14); margin:0 3px;}
+  #loader{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; color:var(--muted); z-index:8;}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:sp 1s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  #loader.hide{opacity:0; pointer-events:none; transition:opacity .45s;}
+  @media (max-width:600px){
+    .nav{display:none;}
+    header .title{font-size:10.5px; letter-spacing:.18em;}
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="title">Blue Karma <b>Village</b> &nbsp;·&nbsp; Guest Directory</div>
+  </header>
+
+  <div id="stage">
+    <button class="nav prev" id="prev" aria-label="Previous page">&#8249;</button>
+    <div id="bookwrap"><div id="book"></div></div>
+    <button class="nav next" id="next" aria-label="Next page">&#8250;</button>
+    <div id="loader"><div class="spin"></div><div>Loading directory…</div></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="pill">
+      <button id="first" title="First page" aria-label="First page">&#8676;</button>
+      <button id="bprev" title="Previous" aria-label="Previous">&#8592;</button>
+      <div class="counter" id="counter">1 / 12</div>
+      <button id="bnext" title="Next" aria-label="Next">&#8594;</button>
+      <div class="sep"></div>
+      <button id="full" title="Fullscreen" aria-label="Fullscreen">&#9974;</button>
+      <a id="dl" href="/guest-directory-village.pdf" target="_blank" rel="noopener" title="Open the PDF" aria-label="Open the PDF">&#8681;</a>
+    </div>
+  </div>
+
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){
+  var RATIO = 1430/1040;           // page height / width
+  var N = 12;
+  var pages = [];
+  for(var i=1;i<=N;i++){ pages.push('pages/page-'+('0'+i).slice(-2)+'.jpg'); }
+
+  var stage   = document.getElementById('stage');
+  var wrap    = document.getElementById('bookwrap');
+  var bookEl  = document.getElementById('book');
+  var counter = document.getElementById('counter');
+  var loader  = document.getElementById('loader');
+
+  function portrait(){ return window.innerWidth < 768; }
+  function computeWidth(){
+    var availW = stage.clientWidth  - 20;
+    var availH = stage.clientHeight - 20;
+    var totalW = portrait() ? Math.min(availW, availH/RATIO)
+                            : Math.min(availW, (availH/RATIO)*2);
+    return Math.max(240, Math.floor(totalW));
+  }
+  wrap.style.width = computeWidth()+'px';
+
+  var pageFlip = new St.PageFlip(bookEl, {
+    width: 520, height: Math.round(520*RATIO),
+    size: 'stretch',
+    minWidth: 220,  maxWidth: 760,
+    minHeight: Math.round(220*RATIO), maxHeight: Math.round(760*RATIO),
+    drawShadow: true, maxShadowOpacity: 0.5,
+    showCover: true, usePortrait: true,
+    mobileScrollSupport: false, flippingTime: 700,
+    clickEventForward: true, useMouseEvents: true, swipeDistance: 20
+  });
+
+  pageFlip.loadFromImages(pages);
+
+  function update(){
+    try{
+      var idx = pageFlip.getCurrentPageIndex();
+      var total = pageFlip.getPageCount();
+      counter.textContent = (idx+1) + ' / ' + total;
+    }catch(e){}
+  }
+  pageFlip.on('init', function(){ loader.classList.add('hide'); update(); });
+  pageFlip.on('flip', update);
+  pageFlip.on('changeOrientation', update);
+
+  var rt;
+  function relayout(){ wrap.style.width = computeWidth()+'px'; }
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(relayout, 60); });
+
+  function next(){ pageFlip.flipNext(); }
+  function prev(){ pageFlip.flipPrev(); }
+  document.getElementById('prev').onclick  = prev;
+  document.getElementById('next').onclick  = next;
+  document.getElementById('bprev').onclick = prev;
+  document.getElementById('bnext').onclick = next;
+  document.getElementById('first').onclick = function(){ pageFlip.turnToPage(0); };
+
+  var fsEl = document.documentElement;
+  document.getElementById('full').onclick = function(){
+    if(!document.fullscreenElement && !document.webkitFullscreenElement){
+      (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen || function(){}).call(fsEl);
+    } else {
+      (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+    }
+  };
+  document.addEventListener('fullscreenchange', function(){ clearTimeout(rt); rt=setTimeout(relayout,80); });
+  document.addEventListener('webkitfullscreenchange', function(){ clearTimeout(rt); rt=setTimeout(relayout,80); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ next(); }
+    if(e.key==='ArrowLeft' ||e.key==='PageUp'){ prev(); }
+  });
+
+  // Fallback: never leave the loader stuck
+  setTimeout(function(){ loader.classList.add('hide'); }, 6000);
+})();
+</script>
+</body>
+</html>
