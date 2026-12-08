@@ -908,6 +908,175 @@ const heiwaButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Wellness — the group's wellness hub spanning the Ubud and Umalas
+ * studios: "Bali's sanctuary for reconnection and renewal". Yoga, sound
+ * healing, reiki, detox retreats, sacred Bali experiences and elixirs, plus
+ * retreat hosting and venue rental. This is a multi-section hub (more buttons
+ * than a single property/outlet), organised into Book & Events, Programs &
+ * Healing, Retreats & Venues, and Find Us.
+ * Mirrors the live Directus row created by scripts/create-blue-karma-wellness-page.py.
+ */
+const wellness: Page = {
+  id: "page-blue-karma-wellness",
+  slug: "blue-karma-wellness",
+  title: "Blue Karma",
+  subtitle: "Wellness",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD & UMALAS, BALI",
+  tagline: "Bali's sanctuary for reconnection and renewal.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/blue-karma-wellness-hero.webp",
+  footerTitle: "Begin your healing journey",
+  metaTitle:
+    "Blue Karma Wellness — Yoga, Healing, Retreats & Events in Ubud & Umalas, Bali",
+  metaDescription:
+    "Blue Karma Wellness — Bali's sanctuary for reconnection and renewal. Join yoga, sound healing, reiki and detox retreats at our Ubud and Umalas studios, book wellness events, explore our healing programs and elixir menu, or host your retreat with us.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "BOOK & EVENTS", tag: "JOIN US" },
+    { key: "explore", label: "PROGRAMS & HEALING" },
+    { key: "partner", label: "RETREATS & VENUES", tag: "WITH US" },
+    { key: "visit", label: "FIND US" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmawellness/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecretswellness" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+};
+
+const wellnessButtons: Button[] = [
+  // BOOK & EVENTS
+  {
+    id: "wellness-book",
+    section: "reserve",
+    label: "Book Now via WhatsApp",
+    subtitle: "Reserve your session or program",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "wellness-events-ubud",
+    section: "reserve",
+    label: "Our Wellness Events — Ubud",
+    subtitle: "What's on at our Ubud studio",
+    icon: "calendar",
+    url: "https://www.eventbrite.co.uk/o/bk-wellness-studio-ubud-by-blue-karma-secrets-121518383676",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "wellness-events-umalas",
+    section: "reserve",
+    label: "Our Wellness Events — Umalas",
+    subtitle: "What's on at our Umalas studio",
+    icon: "calendar",
+    url: "https://www.eventbrite.co.uk/o/bk-wellness-studio-umalas-by-blue-karma-secrets-121518379648",
+    sort: 3,
+    active: true,
+  },
+  // PROGRAMS & HEALING
+  {
+    id: "wellness-programs",
+    section: "explore",
+    label: "Discover our Wellness Programs",
+    subtitle: "Retreats, detox & renewal journeys",
+    icon: "sparkles",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-healing-programs",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "wellness-healing",
+    section: "explore",
+    label: "Explore our Healing Sessions",
+    subtitle: "Reiki, sound healing & energy work",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-healing-paths",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "wellness-sacred",
+    section: "explore",
+    label: "Sacred Bali Experiences",
+    subtitle: "Ceremonies, rituals & sacred journeys",
+    icon: "experiences",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/sacred-bali-experiences-catalogue",
+    sort: 3,
+    active: true,
+  },
+  {
+    id: "wellness-elixir",
+    section: "explore",
+    label: "Our Elixir & Wellness Drinks",
+    subtitle: "Tonics, elixirs & healthy sips",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/elixir-menu",
+    sort: 4,
+    active: true,
+  },
+  {
+    id: "wellness-spas",
+    section: "explore",
+    label: "Blue Karma SPAs",
+    subtitle: "Discover our spa sanctuaries",
+    icon: "concierge",
+    url: "https://offers.dijiwasanctuaries.com/blue-karma-secrets-spa/",
+    sort: 5,
+    active: true,
+  },
+  // RETREATS & VENUES
+  {
+    id: "wellness-retreat-host",
+    section: "partner",
+    label: "Host your Retreat with Us",
+    subtitle: "Partner with us for your retreat",
+    icon: "concierge",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-retreat-host",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "wellness-venue",
+    section: "partner",
+    label: "Venue Rental",
+    subtitle: "Spaces for events & gatherings",
+    icon: "globe",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-venue-rental",
+    sort: 2,
+    active: true,
+  },
+  // FIND US
+  {
+    id: "wellness-visit-ubud",
+    section: "visit",
+    label: "Visit us in Ubud",
+    subtitle: "Find our Ubud studio on the map",
+    icon: "map",
+    url: "https://share.google/7vjORXs5OYldrdgef",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "wellness-visit-umalas",
+    section: "visit",
+    label: "Visit us in Umalas",
+    subtitle: "Find our Umalas studio on the map",
+    icon: "map",
+    url: "https://share.google/F2Q7Nf0KItZsNod46",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -920,6 +1089,7 @@ const SEED: Record<string, SeedEntry> = {
   [mudara.slug]: { page: mudara, buttons: mudaraButtons },
   [flyingBamboo.slug]: { page: flyingBamboo, buttons: flyingBambooButtons },
   [heiwa.slug]: { page: heiwa, buttons: heiwaButtons },
+  [wellness.slug]: { page: wellness, buttons: wellnessButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {

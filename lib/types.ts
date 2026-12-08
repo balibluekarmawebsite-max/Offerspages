@@ -18,7 +18,8 @@ export type IconName =
   | "restaurant"
   | "spa"
   | "experiences"
-  | "magazine";
+  | "magazine"
+  | "map";
 
 export type SocialType =
   | "whatsapp"
