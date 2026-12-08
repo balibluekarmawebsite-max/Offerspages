@@ -763,6 +763,81 @@ const mudaraButtons: Button[] = [
   },
 ];
 
+/**
+ * Flying Bamboo Spa — the group's spa at Blue Karma Dijiwa Ubud. A hidden
+ * wellness retreat: Balinese massage, reflexology, Kobido facial and the
+ * signature Flying Bamboo foot ritual. Same spa template as Mudara.
+ *
+ * backdrop reuses the Blue Karma Dijiwa Ubud aerial — Flying Bamboo is at that
+ * property — until a dedicated spa photo is available.
+ * Mirrors the live Directus row created by scripts/create-flying-bamboo-page.py.
+ */
+const flyingBamboo: Page = {
+  id: "page-flying-bamboo-spa",
+  slug: "flying-bamboo-spa",
+  title: "Flying Bamboo",
+  subtitle: "Spa",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "A hidden wellness retreat in Ubud.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/ubud-aerial.webp",
+  footerTitle: "Your moment of calm",
+  metaTitle: "Flying Bamboo Spa Ubud — Massage, Treatments & Booking at Blue Karma",
+  metaDescription:
+    "A hidden wellness retreat at Blue Karma Dijiwa Ubud. Book Balinese massage, reflexology, the signature Flying Bamboo foot ritual and holistic treatments, browse the spa menu, or reserve at Flying Bamboo Spa.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "BOOK YOUR TREATMENT", tag: "UNWIND WITH US" },
+    { key: "explore", label: "TREATMENTS" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/flyingbamboospaubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/flyingbamboospaubud" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/qsuFE19adgqj3o8P7" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+};
+
+const flyingBambooButtons: Button[] = [
+  // BOOK YOUR TREATMENT
+  {
+    id: "flying-bamboo-reservation",
+    section: "reserve",
+    label: "Reservation",
+    subtitle: "Book your treatment in a few taps",
+    icon: "calendar",
+    url: "https://www.fresha.com/book-now/heiwa-spa-mhq8gp2b/all-offer?id=2752666&share=true&pId=943911",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "flying-bamboo-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://wa.me/6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TREATMENTS
+  {
+    id: "flying-bamboo-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Browse our treatments & rituals",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/flying-bamboo-spa-menu",
+    sort: 1,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -773,6 +848,7 @@ const SEED: Record<string, SeedEntry> = {
   [botanist.slug]: { page: botanist, buttons: botanistButtons },
   [hiiragi.slug]: { page: hiiragi, buttons: hiiragiButtons },
   [mudara.slug]: { page: mudara, buttons: mudaraButtons },
+  [flyingBamboo.slug]: { page: flyingBamboo, buttons: flyingBambooButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
