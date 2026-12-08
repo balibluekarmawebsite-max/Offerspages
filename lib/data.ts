@@ -607,6 +607,89 @@ const botanistButtons: Button[] = [
   },
 ];
 
+/**
+ * Hiiragi Fusion — the group's restaurant at Blue Karma Village, Umalas. A
+ * Nikkei (Japanese–Peruvian) kitchen set in a hidden garden; signature
+ * ceviches & tiraditos alongside Japanese dishes. Same restaurant-style page
+ * as BKeto / Botanist, on the glass template.
+ * Mirrors the live Directus row created by scripts/create-hiiragi-page.py.
+ */
+const hiiragi: Page = {
+  id: "page-hiiragi-fusion",
+  slug: "hiiragi-fusion",
+  title: "Hiiragi",
+  subtitle: "Fusion",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "Where Japan meets Peru, in a hidden garden.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/hiiragi-hero.webp",
+  footerTitle: "A seat in the garden",
+  metaTitle: "Hiiragi Fusion — Japanese-Peruvian Dining, Menu & Reservations in Umalas",
+  metaDescription:
+    "Japanese–Peruvian (Nikkei) cuisine in a hidden garden at Blue Karma Village, Umalas. Reserve your table, browse the menu and book dining & cooking-class experiences at Hiiragi.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "RESERVE YOUR TABLE", tag: "DINE WITH US" },
+    { key: "explore", label: "TASTE & EXPLORE" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/hiiragifusion/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/hiiragifusion" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/qs2jpDc29f4FxzW88" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+};
+
+const hiiragiButtons: Button[] = [
+  // RESERVE YOUR TABLE
+  {
+    id: "hiiragi-reservation",
+    section: "reserve",
+    label: "Online Reservation",
+    subtitle: "Book your table in a few taps",
+    icon: "calendar",
+    url: "https://www.chope.co/bali-restaurants/restaurant/hiiragi-restaurant-the-bk-village-seminyak",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "hiiragi-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TASTE & EXPLORE
+  {
+    id: "hiiragi-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Explore our dishes & drinks",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/hiiragi-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "hiiragi-klook",
+    section: "explore",
+    label: "Klook",
+    subtitle: "Dining & cooking-class experiences",
+    icon: "experiences",
+    url: "https://www.klook.com/en-US/activity/113677-dining-and-cooking-class-experience-at-hiiragi-restaurant-umalas-bali/",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -615,6 +698,7 @@ const SEED: Record<string, SeedEntry> = {
   [village.slug]: { page: village, buttons: villageButtons },
   [bketo.slug]: { page: bketo, buttons: bketoButtons },
   [botanist.slug]: { page: botanist, buttons: botanistButtons },
+  [hiiragi.slug]: { page: hiiragi, buttons: hiiragiButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
