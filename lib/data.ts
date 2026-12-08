@@ -524,6 +524,92 @@ const bketoButtons: Button[] = [
   },
 ];
 
+/**
+ * Botanist Ubud — the group's restaurant at Blue Karma Dijiwa Ubud. A
+ * health-focused, globally-inspired kitchen (local superfoods like moringa &
+ * matcha, smoothie bowls, salads) in a breezy, open-sided jungle space. Same
+ * restaurant-style page as BKeto, on the same glass template.
+ *
+ * backdrop reuses the Blue Karma Dijiwa Ubud aerial — Botanist is at that
+ * property — until a dedicated Botanist restaurant/food photo is available.
+ * Mirrors the live Directus row created by scripts/create-botanist-page.py.
+ */
+const botanist: Page = {
+  id: "page-botanist-ubud",
+  slug: "botanist-ubud",
+  title: "Botanist",
+  subtitle: "Ubud",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "Nourished by nature, in the heart of Ubud.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/ubud-aerial.webp",
+  footerTitle: "A table in the garden",
+  metaTitle: "Botanist Ubud — Reservations, Menu & Offers in Ubud",
+  metaDescription:
+    "Nourished by nature in the heart of Ubud. Reserve your table, browse the menu and book dining & cooking-class experiences at Botanist Restaurant, Blue Karma Dijiwa Ubud.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "RESERVE YOUR TABLE", tag: "DINE WITH US" },
+    { key: "explore", label: "TASTE & EXPLORE" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/botanistubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/botanistubud" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+};
+
+const botanistButtons: Button[] = [
+  // RESERVE YOUR TABLE
+  {
+    id: "botanist-reservation",
+    section: "reserve",
+    label: "Online Reservation",
+    subtitle: "Book your table in a few taps",
+    icon: "calendar",
+    url: "https://www.chope.co/bali-restaurants/restaurant/botanist-restaurant-blue-karma-dijiwa-ubud",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "botanist-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TASTE & EXPLORE
+  {
+    id: "botanist-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Explore our dishes & drinks",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/botanist-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "botanist-klook",
+    section: "explore",
+    label: "Klook",
+    subtitle: "Dining & cooking-class experiences",
+    icon: "experiences",
+    url: "https://www.klook.com/en-US/activity/113658-dining-and-cooking-class-experience-at-botanist-restaurant-ubud/",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -531,6 +617,7 @@ const SEED: Record<string, SeedEntry> = {
   [ubud.slug]: { page: ubud, buttons: ubudButtons },
   [village.slug]: { page: village, buttons: villageButtons },
   [bketo.slug]: { page: bketo, buttons: bketoButtons },
+  [botanist.slug]: { page: botanist, buttons: botanistButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
