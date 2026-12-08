@@ -148,14 +148,17 @@ const seminyakButtons: Button[] = [
 ];
 
 /**
- * Second property — a TEMPLATE example that proves the multi-property flow:
- * its own slug, its own content, and a per-page theme override (warmer gold +
- * backdrop base) on top of the same glass system. External links are left as
- * "Coming soon" placeholders for staff to fill in — real URLs are not invented.
+ * Blue Karma Ubud — the second live property, built on the same template as
+ * Seminyak: same brand, sections and default gold/navy theme; its own slug,
+ * hero photo (an aerial of the rice-paddy villas), guest-directory flipbook
+ * and links.
  *
- * NOTE: replace the backdrop image and fill in real links/contacts before
- * publishing this property for real.
+ * This seed mirrors the live Directus row created by
+ * scripts/create-ubud-page.py, so the page renders identically whether it is
+ * served from the CMS or from this fallback.
  */
+const ubudUrl = "https://bluekarmasecrets.dijiwasanctuaries.com/at/bluekarmaubud";
+
 const ubud: Page = {
   id: "page-bluekarmaubud",
   slug: "bluekarmaubud",
@@ -166,53 +169,65 @@ const ubud: Page = {
   location: "UBUD, BALI",
   tagline: "Where the jungle breathes a little slower.",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/seminyak.webp", // placeholder — swap for a real Ubud photo
+  backdrop: "/assets/ubud-aerial.webp",
   footerTitle: "Stay a little closer",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
-  // Per-page theme override: a warmer champagne-rose accent + deeper base,
-  // to visibly demonstrate that each property can shift palette.
-  themePrimary: "#D8A25A",
-  themeBg: "#1A1410",
   status: "published",
   sections: [
     { key: "featured", label: "A STAY TO REMEMBER", tag: "EXCLUSIVE TO YOU" },
     { key: "guest", label: "MAKE YOURSELF AT HOME" },
     { key: "discover", label: "A LITTLE MORE TO DISCOVER" },
   ],
-  socialLinks: [],
+  socialLinks: [
+    {
+      type: "whatsapp",
+      label: "WhatsApp",
+      url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    },
+  ],
 };
 
 const ubudButtons: Button[] = [
+  // A STAY TO REMEMBER
   {
     id: "ubud-book-direct",
     section: "featured",
     label: "Book Direct & Save More",
     subtitle: "Your next escape, with exclusive benefits",
     icon: "calendar",
+    url: "https://booking.dijiwasanctuaries.com/en/offers?hotel=BKUB&utm_source=bkroomqr",
     featured: true,
     sort: 1,
-    active: true, // link to be filled in → renders as "Coming soon"
+    active: true,
   },
   {
-    // Demonstrates SCHEDULING: starts in the future, so the visibility rule
-    // hides it today. It will appear automatically from the start date.
-    id: "ubud-nyepi-offer",
+    id: "ubud-limited-deal",
     section: "featured",
-    label: "Nyepi Season Offer",
-    subtitle: "A seasonal escape — opens soon",
+    label: "Limited Time Deal",
+    subtitle: "Discover our latest exclusive offers",
     icon: "sparkles",
+    url: "https://booking.dijiwasanctuaries.com/en/offers_promo?hotel=BKUB&room_id=RYV&rt=&utm_source=bkroomqr",
     sort: 2,
     active: true,
-    startsAt: "2027-01-01T00:00:00.000Z",
   },
+  // MAKE YOURSELF AT HOME
   {
     id: "ubud-directory",
     section: "guest",
     label: "Guest Directory",
     subtitle: "The little details of your stay",
     icon: "book",
+    url: "/books/guest-directory-ubud/index.html",
     sort: 1,
+    active: true,
+  },
+  {
+    id: "ubud-concierge",
+    section: "guest",
+    label: "Mobile Concierge",
+    subtitle: "A personal touch, wherever you are",
+    icon: "concierge",
+    url: "https://bluekarmaubud.gokai.co/",
+    sort: 2,
     active: true,
   },
   {
@@ -221,28 +236,60 @@ const ubudButtons: Button[] = [
     label: "Contact Us",
     subtitle: "We would love to hear from you",
     icon: "contact",
-    sort: 2,
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 3,
     active: true,
   },
   {
-    id: "ubud-spa",
+    id: "ubud-website",
+    section: "guest",
+    label: "Visit Our Website",
+    subtitle: "Step inside our Ubud sanctuary",
+    icon: "globe",
+    url: ubudUrl,
+    sort: 4,
+    active: true,
+  },
+  // A LITTLE MORE TO DISCOVER
+  {
+    id: "ubud-botanist",
     section: "discover",
-    label: "Jungle Spa",
-    subtitle: "A moment to restore and reconnect",
-    icon: "spa",
+    label: "Botanist Restaurant Ubud",
+    subtitle: "Good food. Beautiful moments.",
+    icon: "restaurant",
+    url: `${ubudUrl}/facility/botanist-restaurant-ubud`,
     sort: 1,
     active: true,
   },
   {
-    // Demonstrates the ACTIVE toggle: switched off, so it is hidden without
-    // being deleted. Flip active → true to show it.
+    id: "ubud-bamboo-spa",
+    section: "discover",
+    label: "Flying Bamboo Spa",
+    subtitle: "A moment to restore and reconnect",
+    icon: "spa",
+    url: `${ubudUrl}/facility/flying-bamboo-spa`,
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "ubud-wellness",
+    section: "discover",
+    label: "Wellness Experiences",
+    subtitle: "Find your own rhythm in Bali",
+    icon: "experiences",
+    url: "https://offers.dijiwasanctuaries.com/at/blue-karma-wellness/",
+    sort: 3,
+    active: true,
+  },
+  {
     id: "ubud-magazine",
     section: "discover",
     label: "Read Our Magazine",
     subtitle: "Stories from our world",
     icon: "magazine",
-    sort: 2,
-    active: false,
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/magazine",
+    sort: 4,
+    active: true,
   },
 ];
 
