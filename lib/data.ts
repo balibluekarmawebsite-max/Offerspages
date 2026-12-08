@@ -473,6 +473,9 @@ const bketo: Page = {
   ],
   socialLinks: [
     { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bketobali/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bketobali" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/yvyCtyzaAXBb88ju6" },
     { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
     { type: "phone", label: "Call us", url: "tel:+6281990071888" },
   ],
