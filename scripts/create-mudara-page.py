@@ -103,6 +103,7 @@ def main():
             {"type": "whatsapp", "label": "WhatsApp", "url": WHATSAPP},
             {"type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/mudaraspaseminyak/"},
             {"type": "facebook", "label": "Facebook", "url": "https://www.facebook.com/mudaraspaseminyak"},
+            {"type": "map", "label": "Find us on the map", "url": "https://maps.app.goo.gl/x3gQxbntUWHWwhsZ7"},
             {"type": "email", "label": "Email us", "url": "mailto:reservation@bluekarmasecrets.com"},
             {"type": "phone", "label": "Call us", "url": "tel:+62361737898"},
         ],
