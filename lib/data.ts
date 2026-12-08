@@ -447,9 +447,6 @@ const villageButtons: Button[] = [
  * experiences rather than a hotel's guest directory. Custom SEO (metaTitle /
  * metaDescription) so search/social copy reads as a restaurant, not a hotel.
  * Mirrors the live Directus row created by scripts/create-bketo-page.py.
- *
- * NOTE: backdrop is a TEMPORARY Seminyak venue photo — swap for a real BKeto
- * restaurant/food photo once available.
  */
 const bketo: Page = {
   id: "page-bketo-bali",
@@ -461,7 +458,7 @@ const bketo: Page = {
   location: "SEMINYAK, BALI",
   tagline: "Good food. Beautiful moments.",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/seminyak-pool.webp",
+  backdrop: "/assets/bketo-hero.webp",
   footerTitle: "A seat at our table",
   metaTitle: "BKeto Bali — Reservations, Menu & Offers in Seminyak",
   metaDescription:

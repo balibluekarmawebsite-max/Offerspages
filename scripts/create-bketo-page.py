@@ -93,9 +93,8 @@ def main():
         "brand_name": "BLUE KARMA", "brand_suffix": "SECRETS", "location": "SEMINYAK, BALI",
         "tagline": "Good food. Beautiful moments.",
         "logo": "/assets/blue-karma-mark.png",
-        # TEMP backdrop — Blue Karma Seminyak venue (BKeto's home). Swap for a
-        # real BKeto restaurant/food photo: set backdrop to /assets/bketo-hero.webp.
-        "backdrop": "/assets/seminyak-pool.webp",
+        # BKeto restaurant hero — the collage art-wall + meditation cushions + palms.
+        "backdrop": "/assets/bketo-hero.webp",
         "footer_title": "A seat at our table",
         "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,
