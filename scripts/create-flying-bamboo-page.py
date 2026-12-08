@@ -90,9 +90,8 @@ def main():
         "brand_name": "BLUE KARMA", "brand_suffix": "SECRETS", "location": "UBUD, BALI",
         "tagline": "A hidden wellness retreat in Ubud.",
         "logo": "/assets/blue-karma-mark.png",
-        # Backdrop reuses the Blue Karma Dijiwa Ubud aerial (Flying Bamboo is at
-        # that property). Swap for a dedicated spa photo when available.
-        "backdrop": "/assets/ubud-aerial.webp",
+        # Flying Bamboo spa hero — amber reed diffuser in soft palm-shadow light.
+        "backdrop": "/assets/flying-bamboo-hero.webp",
         "footer_title": "Your moment of calm",
         "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,

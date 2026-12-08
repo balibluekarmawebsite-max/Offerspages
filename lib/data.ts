@@ -767,9 +767,6 @@ const mudaraButtons: Button[] = [
  * Flying Bamboo Spa — the group's spa at Blue Karma Dijiwa Ubud. A hidden
  * wellness retreat: Balinese massage, reflexology, Kobido facial and the
  * signature Flying Bamboo foot ritual. Same spa template as Mudara.
- *
- * backdrop reuses the Blue Karma Dijiwa Ubud aerial — Flying Bamboo is at that
- * property — until a dedicated spa photo is available.
  * Mirrors the live Directus row created by scripts/create-flying-bamboo-page.py.
  */
 const flyingBamboo: Page = {
@@ -782,7 +779,7 @@ const flyingBamboo: Page = {
   location: "UBUD, BALI",
   tagline: "A hidden wellness retreat in Ubud.",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/ubud-aerial.webp",
+  backdrop: "/assets/flying-bamboo-hero.webp",
   footerTitle: "Your moment of calm",
   metaTitle: "Flying Bamboo Spa Ubud — Massage, Treatments & Booking at Blue Karma",
   metaDescription:
