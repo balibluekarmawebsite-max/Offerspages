@@ -111,6 +111,8 @@ type DirectusPageRow = {
   footer_caption?: string | null;
   theme_primary?: string | null;
   theme_bg?: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
   status: "draft" | "published";
   sections?: Page["sections"] | null;
   social_links?: Page["socialLinks"] | null;
@@ -134,6 +136,8 @@ function mapDirectusPage(row: DirectusPageRow): { page: Page; buttons: Button[] 
     footerCaption: row.footer_caption ?? undefined,
     themePrimary: row.theme_primary ?? undefined,
     themeBg: row.theme_bg ?? undefined,
+    metaTitle: row.meta_title ?? undefined,
+    metaDescription: row.meta_description ?? undefined,
     status: row.status,
     sections: row.sections ?? [],
     socialLinks: row.social_links ?? [],

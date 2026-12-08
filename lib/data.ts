@@ -441,12 +441,96 @@ const villageButtons: Button[] = [
   },
 ];
 
+/**
+ * BKeto Bali — the group's restaurant at Blue Karma Seminyak. A lighter,
+ * restaurant-style page on the same glass template: reservations, menu and
+ * experiences rather than a hotel's guest directory. Custom SEO (metaTitle /
+ * metaDescription) so search/social copy reads as a restaurant, not a hotel.
+ * Mirrors the live Directus row created by scripts/create-bketo-page.py.
+ *
+ * NOTE: backdrop is a TEMPORARY Seminyak venue photo — swap for a real BKeto
+ * restaurant/food photo once available.
+ */
+const bketo: Page = {
+  id: "page-bketo-bali",
+  slug: "bketo-bali",
+  title: "BKeto",
+  subtitle: "Bali",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "SEMINYAK, BALI",
+  tagline: "Good food. Beautiful moments.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/seminyak-pool.webp",
+  footerTitle: "A seat at our table",
+  metaTitle: "BKeto Bali — Reservations, Menu & Offers in Seminyak",
+  metaDescription:
+    "Good food. Beautiful moments. Reserve your table, browse the menu and book dining & cooking-class experiences at BKeto Bali, Seminyak.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "RESERVE YOUR TABLE", tag: "DINE WITH US" },
+    { key: "explore", label: "TASTE & EXPLORE" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+};
+
+const bketoButtons: Button[] = [
+  // RESERVE YOUR TABLE
+  {
+    id: "bketo-reservation",
+    section: "reserve",
+    label: "Online Reservation",
+    subtitle: "Book your table in a few taps",
+    icon: "calendar",
+    url: "https://www.chope.co/bali-restaurants/restaurant/bketo-bali-seminyak",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "bketo-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TASTE & EXPLORE
+  {
+    id: "bketo-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Explore our dishes & drinks",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/bketo-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "bketo-klook",
+    section: "explore",
+    label: "Klook",
+    subtitle: "Dining & cooking-class experiences",
+    icon: "experiences",
+    url: "https://www.klook.com/en-US/activity/113667-dining-and-cooking-class-experience-at-bketo-seminyak-bali/",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
   [seminyak.slug]: { page: seminyak, buttons: seminyakButtons },
   [ubud.slug]: { page: ubud, buttons: ubudButtons },
   [village.slug]: { page: village, buttons: villageButtons },
+  [bketo.slug]: { page: bketo, buttons: bketoButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {

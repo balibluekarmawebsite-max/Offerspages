@@ -94,6 +94,13 @@ export type Page = {
   themePrimary?: string;
   /** Per-page background shade override (hex). */
   themeBg?: string;
+  /** SEO <title> override. Falls back to the generated "<name> — Exclusive
+   * Offers & Guest Directory" default (hotel-oriented) when absent. */
+  metaTitle?: string;
+  /** SEO meta + social description override. Falls back to the generated
+   * hotel-oriented default when absent. Useful for non-hotel pages
+   * (restaurants, spas) where "guest directory / spa / experiences" is wrong. */
+  metaDescription?: string;
   status: "draft" | "published";
   sections: Section[];
   socialLinks: SocialLink[];
