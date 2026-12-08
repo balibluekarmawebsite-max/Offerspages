@@ -529,9 +529,6 @@ const bketoButtons: Button[] = [
  * health-focused, globally-inspired kitchen (local superfoods like moringa &
  * matcha, smoothie bowls, salads) in a breezy, open-sided jungle space. Same
  * restaurant-style page as BKeto, on the same glass template.
- *
- * backdrop reuses the Blue Karma Dijiwa Ubud aerial — Botanist is at that
- * property — until a dedicated Botanist restaurant/food photo is available.
  * Mirrors the live Directus row created by scripts/create-botanist-page.py.
  */
 const botanist: Page = {
@@ -544,7 +541,7 @@ const botanist: Page = {
   location: "UBUD, BALI",
   tagline: "Nourished by nature, in the heart of Ubud.",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/ubud-aerial.webp",
+  backdrop: "/assets/botanist-hero.webp",
   footerTitle: "A table in the garden",
   metaTitle: "Botanist Ubud — Reservations, Menu & Offers in Ubud",
   metaDescription:
@@ -558,7 +555,7 @@ const botanist: Page = {
     { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
     { type: "instagram", label: "Instagram", url: "https://www.instagram.com/botanistubud/" },
     { type: "facebook", label: "Facebook", url: "https://www.facebook.com/botanistubud" },
-    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/vwR9ejdDXaKXDqZY6" },
     { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
     { type: "phone", label: "Call us", url: "tel:+6281990071888" },
   ],

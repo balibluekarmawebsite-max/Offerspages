@@ -93,9 +93,8 @@ def main():
         "brand_name": "BLUE KARMA", "brand_suffix": "SECRETS", "location": "UBUD, BALI",
         "tagline": "Nourished by nature, in the heart of Ubud.",
         "logo": "/assets/blue-karma-mark.png",
-        # Backdrop reuses the Blue Karma Dijiwa Ubud aerial (Botanist is at that
-        # property). Swap for a dedicated Botanist photo when available.
-        "backdrop": "/assets/ubud-aerial.webp",
+        # Botanist restaurant hero — the superfood bowl with tahini pour.
+        "backdrop": "/assets/botanist-hero.webp",
         "footer_title": "A table in the garden",
         "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,
@@ -109,7 +108,7 @@ def main():
             {"type": "whatsapp", "label": "WhatsApp", "url": WHATSAPP},
             {"type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/botanistubud/"},
             {"type": "facebook", "label": "Facebook", "url": "https://www.facebook.com/botanistubud"},
-            {"type": "map", "label": "Find us on the map", "url": "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9"},
+            {"type": "map", "label": "Find us on the map", "url": "https://maps.app.goo.gl/vwR9ejdDXaKXDqZY6"},
             {"type": "email", "label": "Email us", "url": "mailto:reservation@bluekarmasecrets.com"},
             {"type": "phone", "label": "Call us", "url": "tel:+6281990071888"},
         ],
