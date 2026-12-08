@@ -690,6 +690,78 @@ const hiiragiButtons: Button[] = [
   },
 ];
 
+/**
+ * Mudara Spa — the group's spa at Blue Karma Dijiwa Seminyak. A spa, not a
+ * restaurant: "book your treatment" instead of "reserve your table", the spa
+ * (leaf) icon, and wellness copy. Holistic Balinese treatments — massage,
+ * Boreh wraps, rituals — in a calm Seminyak retreat.
+ * Mirrors the live Directus row created by scripts/create-mudara-page.py.
+ */
+const mudara: Page = {
+  id: "page-mudara-spa",
+  slug: "mudara-spa",
+  title: "Mudara",
+  subtitle: "Spa",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "SEMINYAK, BALI",
+  tagline: "A haven of calm in the heart of Seminyak.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/mudara-hero.webp",
+  footerTitle: "Time to unwind",
+  metaTitle: "Mudara Spa Seminyak — Massage, Treatments & Booking at Blue Karma",
+  metaDescription:
+    "A haven of calm at Blue Karma Dijiwa Seminyak. Book Balinese massage, body treatments and holistic spa rituals, browse the spa menu, or reserve your treatment at Mudara Spa.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "BOOK YOUR TREATMENT", tag: "UNWIND WITH US" },
+    { key: "explore", label: "TREATMENTS" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/mudaraspaseminyak/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/mudaraspaseminyak" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361737898" },
+  ],
+};
+
+const mudaraButtons: Button[] = [
+  // BOOK YOUR TREATMENT
+  {
+    id: "mudara-reservation",
+    section: "reserve",
+    label: "Reservation",
+    subtitle: "Book your treatment in a few taps",
+    icon: "calendar",
+    url: "https://www.fresha.com/book-now/heiwa-spa-mhq8gp2b/all-offer?id=2752668&share=true&pId=943911",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "mudara-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TREATMENTS
+  {
+    id: "mudara-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Browse our treatments & rituals",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/mudara-spa-menu",
+    sort: 1,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -699,6 +771,7 @@ const SEED: Record<string, SeedEntry> = {
   [bketo.slug]: { page: bketo, buttons: bketoButtons },
   [botanist.slug]: { page: botanist, buttons: botanistButtons },
   [hiiragi.slug]: { page: hiiragi, buttons: hiiragiButtons },
+  [mudara.slug]: { page: mudara, buttons: mudaraButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
