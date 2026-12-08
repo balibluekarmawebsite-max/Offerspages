@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { getPageBySlug, getPublishedSlugs } from "@/lib/directus";
 import { OffersPage } from "@/components/OffersPage";
@@ -22,25 +24,38 @@ export async function generateMetadata({
   if (!resolved) return { title: "Not found" };
 
   const { page } = resolved;
-  const title = `${page.title} ${page.subtitle} — Offers`.trim();
-  const description = page.tagline ?? `${page.title} ${page.subtitle}`;
-  const image = page.logo || page.backdrop;
+  const name = `${page.title} ${page.subtitle}`.trim();
+  const title = `${name} — Exclusive Offers & Guest Directory`;
+  const description =
+    (page.tagline ? `${page.tagline} ` : "") +
+    `Explore exclusive offers, our guest directory, dining, spa and experiences at ${name}.`;
+
+  // Prefer a purpose-built 1200×630 social share card when one exists for this
+  // page (public/og/<slug>.jpg); otherwise fall back to the backdrop photo.
+  const hasCard = existsSync(join(process.cwd(), "public", "og", `${slug}.jpg`));
+  const ogImage = hasCard
+    ? { url: `/og/${slug}.jpg`, width: 1200, height: 630 }
+    : page.backdrop
+      ? { url: page.backdrop }
+      : null;
 
   return {
     title,
     description,
+    alternates: { canonical: `/at/${slug}` },
     openGraph: {
       title,
       description,
       type: "website",
-      url: `/at/${page.slug}`,
-      images: image ? [{ url: image }] : undefined,
+      siteName: "Blue Karma Secrets",
+      url: `/at/${slug}`,
+      images: ogImage ? [ogImage] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
+      images: ogImage ? [ogImage.url] : undefined,
     },
   };
 }

@@ -63,7 +63,9 @@ export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
         <footer className="property-footer">
           {page.footerTitle && <p>{page.footerTitle}</p>}
           <SocialBar links={page.socialLinks} />
-          <div className="footer-rule" />
+          {(page.footerLogo || page.footerCaption) && (
+            <div className="footer-rule" />
+          )}
           {page.footerLogo && (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img

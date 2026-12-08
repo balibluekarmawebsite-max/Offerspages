@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -20,8 +20,22 @@ const siteUrl = process.env.SITE_URL ?? "https://offers.bluekarmasecrets.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Blue Karma — Offers",
-  description: "A little escape. A deeper connection.",
+  title: {
+    default: "Blue Karma Secrets — Bali Offers & Guest Services",
+    template: "%s",
+  },
+  description:
+    "Exclusive offers, guest directories and direct booking for Blue Karma Dijiwa's boutique hotels and sanctuaries in Bali.",
+  openGraph: {
+    type: "website",
+    siteName: "Blue Karma Secrets",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#16202b",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
