@@ -835,6 +835,79 @@ const flyingBambooButtons: Button[] = [
   },
 ];
 
+/**
+ * Heiwa Spa — the group's spa at Blue Karma Village, Umalas. "Heiwa" is
+ * Japanese for peace: a Zen-inspired oasis blending Balinese and Japanese
+ * treatments (Boreh wrap, Kobido facial, infrared sauna). Same spa template
+ * as Mudara / Flying Bamboo.
+ * Mirrors the live Directus row created by scripts/create-heiwa-page.py.
+ */
+const heiwa: Page = {
+  id: "page-heiwa-spa",
+  slug: "heiwa-spa",
+  title: "Heiwa",
+  subtitle: "Spa",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "A Zen sanctuary in the heart of Umalas.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/heiwa-hero.webp",
+  footerTitle: "Find your peace",
+  metaTitle: "Heiwa Spa Umalas — Massage, Treatments & Booking at Blue Karma Village",
+  metaDescription:
+    "A Zen sanctuary at Blue Karma Village, Umalas. Book Balinese and Japanese-inspired treatments — massage, Boreh wraps, Kobido facial and the new infrared sauna — browse the spa menu, or reserve at Heiwa Spa.",
+  status: "published",
+  sections: [
+    { key: "reserve", label: "BOOK YOUR TREATMENT", tag: "UNWIND WITH US" },
+    { key: "explore", label: "TREATMENTS" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/heiwaspa.umalas/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/heiwaspaumalas" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/coYyib5pQpAh6UFj8" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6282139385513" },
+  ],
+};
+
+const heiwaButtons: Button[] = [
+  // BOOK YOUR TREATMENT
+  {
+    id: "heiwa-reservation",
+    section: "reserve",
+    label: "Reservation",
+    subtitle: "Book your treatment in a few taps",
+    icon: "calendar",
+    url: "https://www.fresha.com/book-now/heiwa-spa-mhq8gp2b/all-offer?id=996241&share=true&pId=943911",
+    featured: true,
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "heiwa-chat",
+    section: "reserve",
+    label: "Chat with Us",
+    subtitle: "We would love to hear from you",
+    icon: "contact",
+    url: "https://wa.me/6281990071888",
+    sort: 2,
+    active: true,
+  },
+  // TREATMENTS
+  {
+    id: "heiwa-menu",
+    section: "explore",
+    label: "Our Menu",
+    subtitle: "Browse our treatments & rituals",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/heiwa-spa-menu",
+    sort: 1,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -846,6 +919,7 @@ const SEED: Record<string, SeedEntry> = {
   [hiiragi.slug]: { page: hiiragi, buttons: hiiragiButtons },
   [mudara.slug]: { page: mudara, buttons: mudaraButtons },
   [flyingBamboo.slug]: { page: flyingBamboo, buttons: flyingBambooButtons },
+  [heiwa.slug]: { page: heiwa, buttons: heiwaButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
