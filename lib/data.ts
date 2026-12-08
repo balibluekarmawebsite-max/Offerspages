@@ -183,6 +183,11 @@ const ubud: Page = {
       label: "WhatsApp",
       url: "https://api.whatsapp.com/send/?phone=6281990071888",
     },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmaubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmaubud.official/" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+623619081383" },
   ],
 };
 
