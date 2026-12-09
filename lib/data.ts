@@ -1696,6 +1696,47 @@ const ubudGuestDir: Page = {
 
 const ubudGuestDirButtons: Button[] = [];
 
+/**
+ * Blue Karma Village guest directory — the Village (Umalas) booklet: a 12-page
+ * PDF rendered to one image per page and shown as a page-flip book, with the
+ * source PDF offered as a download. Slug matches the original URL (no "dijiwa").
+ */
+const villageGuestDir: Page = {
+  id: "page-village-guest-directory",
+  slug: "guest-directory-blue-karma-village",
+  title: "Blue Karma",
+  subtitle: "Village",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "Your guest directory — everything for your stay.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/village-pool.webp",
+  footerTitle: "Stay a little closer",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  metaTitle: "Blue Karma Village — Guest Directory",
+  metaDescription:
+    "The Blue Karma Village guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay in Umalas.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmavillage/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmavillage" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/ju3Kq9dEsfYtntKZ6" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361736823" },
+  ],
+  gallery: Array.from(
+    { length: 12 },
+    (_, i) => `/docs/village-guest-directory/${String(i + 1).padStart(2, "0")}.webp`,
+  ),
+  pdfUrl: "/docs/guest-directory-village.pdf",
+};
+
+const villageGuestDirButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1717,6 +1758,7 @@ const SEED: Record<string, SeedEntry> = {
   [villageGuestPref.slug]: { page: villageGuestPref, buttons: villageGuestPrefButtons },
   [seminyakGuestDir.slug]: { page: seminyakGuestDir, buttons: seminyakGuestDirButtons },
   [ubudGuestDir.slug]: { page: ubudGuestDir, buttons: ubudGuestDirButtons },
+  [villageGuestDir.slug]: { page: villageGuestDir, buttons: villageGuestDirButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
