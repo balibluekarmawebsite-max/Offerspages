@@ -105,6 +105,14 @@
 .tile-value { min-width: 48px; text-align: center; font-size: 20px; font-weight: 700; color: var(--detail-gold); letter-spacing: 0.01em; padding: 7px 16px; border-radius: 999px; background: oklch(0.16 0.025 166 / 58%); border: 1px solid oklch(0.84 0.08 87 / 45%); white-space: nowrap; }
 @supports (backdrop-filter: blur(1px)) { .tile-value { backdrop-filter: blur(6px); } }
 
+/* Document booklet: a multi-page PDF (e.g. a guest directory) rendered as a
+   scrollable stack of page images, framed over the page backdrop. */
+.doc-booklet { display: grid; gap: 12px; margin: 2px 0 4px; }
+.doc-page { width: 100%; height: auto; display: block; border-radius: 8px; background: var(--on-photo); box-shadow: 0 10px 30px oklch(0.12 0.02 166 / 22%); }
+.doc-download { justify-self: center; margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-photo); text-decoration: none; padding: 12px 24px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-solid); box-shadow: var(--glass-shadow); transition: background 180ms ease, transform 180ms ease; }
+.doc-download:hover { background: var(--glass-hover); transform: translateY(-2px); }
+@supports (backdrop-filter: blur(1px)) { .doc-download { background: var(--glass); backdrop-filter: blur(12px); } }
+
 .offer-tile-featured { background: var(--featured-surface); color: var(--featured-ink); border-color: var(--featured-surface); }
 .offer-tile-featured .tile-subtitle { color: var(--featured-muted); }
 .offer-tile-featured .soon-label { color: var(--featured-muted); }

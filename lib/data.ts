@@ -1599,6 +1599,58 @@ const villageGuestPrefButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Dijiwa Seminyak guest directory — a single 12-page booklet (the
+ * original PDF rendered to one image per page) shown as a scrollable stack, in
+ * place of a button list. The source PDF is offered as a download. This is the
+ * old flipbook page, rebuilt in the house style.
+ */
+const seminyakGuestDir: Page = {
+  id: "page-seminyak-guest-directory",
+  slug: "guest-directory-blue-karma-dijiwa-seminyak",
+  title: "Blue Karma",
+  subtitle: "Seminyak",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "SEMINYAK, BALI",
+  tagline: "Your guest directory — everything for your stay.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/seminyak-pool.webp",
+  footerTitle: "Stay a little closer",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  metaTitle: "Blue Karma Dijiwa Seminyak — Guest Directory",
+  metaDescription:
+    "The Blue Karma Dijiwa Seminyak guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: whatsappUrl },
+    { type: "instagram", label: "Instagram", url: "https://instagram.com/bluekarmaseminyak" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmadijiwaseminyak" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/Eo9LiZUBEuT1Ba9P6" },
+    { type: "email", label: "Email us", url: "mailto:reservation.seminyak@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361737898" },
+  ],
+  gallery: [
+    "/docs/seminyak-guest-directory/01.webp",
+    "/docs/seminyak-guest-directory/02.webp",
+    "/docs/seminyak-guest-directory/03.webp",
+    "/docs/seminyak-guest-directory/04.webp",
+    "/docs/seminyak-guest-directory/05.webp",
+    "/docs/seminyak-guest-directory/06.webp",
+    "/docs/seminyak-guest-directory/07.webp",
+    "/docs/seminyak-guest-directory/08.webp",
+    "/docs/seminyak-guest-directory/09.webp",
+    "/docs/seminyak-guest-directory/10.webp",
+    "/docs/seminyak-guest-directory/11.webp",
+    "/docs/seminyak-guest-directory/12.webp",
+  ],
+  pdfUrl: "/docs/guest-directory-seminyak.pdf",
+};
+
+const seminyakGuestDirButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1618,6 +1670,7 @@ const SEED: Record<string, SeedEntry> = {
   [guestPref.slug]: { page: guestPref, buttons: guestPrefButtons },
   [villageExtension.slug]: { page: villageExtension, buttons: villageExtensionButtons },
   [villageGuestPref.slug]: { page: villageGuestPref, buttons: villageGuestPrefButtons },
+  [seminyakGuestDir.slug]: { page: seminyakGuestDir, buttons: seminyakGuestDirButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {

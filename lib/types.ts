@@ -111,6 +111,12 @@ export type Page = {
   status: "draft" | "published";
   sections: Section[];
   socialLinks: SocialLink[];
+  /** Document-booklet pages (e.g. a guest-directory PDF rendered to one image
+   * per page): ordered image URLs. When set, the page renders them as a
+   * scrollable booklet under the header, in place of button sections. */
+  gallery?: string[];
+  /** Optional source PDF, offered as a "Download PDF" action under a gallery. */
+  pdfUrl?: string;
 };
 
 /** A page with its buttons already filtered + grouped for rendering. */

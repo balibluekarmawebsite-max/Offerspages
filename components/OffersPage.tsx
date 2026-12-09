@@ -33,6 +33,31 @@ export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
       <main className="offers-main">
         <PageHeader page={page} />
 
+        {page.gallery && page.gallery.length > 0 && (
+          <section className="doc-booklet" aria-label="Guest directory">
+            {page.gallery.map((src, i) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                key={i}
+                src={src}
+                alt={`Page ${i + 1}`}
+                className="doc-page"
+                loading={i < 2 ? "eager" : "lazy"}
+              />
+            ))}
+            {page.pdfUrl && (
+              <a
+                className="doc-download"
+                href={page.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download PDF
+              </a>
+            )}
+          </section>
+        )}
+
         {groups.map(({ section, buttons }) => (
           <section
             key={section.key}

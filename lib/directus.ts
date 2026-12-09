@@ -118,6 +118,8 @@ type DirectusPageRow = {
   status: "draft" | "published";
   sections?: Page["sections"] | null;
   social_links?: Page["socialLinks"] | null;
+  gallery?: string[] | null;
+  pdf_url?: string | null;
   buttons?: DirectusButtonRow[] | null;
 };
 
@@ -143,6 +145,11 @@ function mapDirectusPage(row: DirectusPageRow): { page: Page; buttons: Button[] 
     status: row.status,
     sections: row.sections ?? [],
     socialLinks: row.social_links ?? [],
+    gallery:
+      Array.isArray(row.gallery) && row.gallery.length
+        ? row.gallery.map((g) => assetUrl(g))
+        : undefined,
+    pdfUrl: row.pdf_url ? assetUrl(row.pdf_url) : undefined,
   };
   const buttons: Button[] = (row.buttons ?? []).map((b) => ({
     id: b.id,
