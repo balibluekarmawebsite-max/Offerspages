@@ -164,7 +164,7 @@ def main():
         {"section": "explore", "label": "Explore our Healing Sessions", "subtitle": "Reiki, sound healing & energy work", "icon": "spa", "url": "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-healing-paths", "sort": 2, "active": True},
         {"section": "explore", "label": "Sacred Bali Experiences", "subtitle": "Ceremonies, rituals & sacred journeys", "icon": "experiences", "url": "https://bluekarmasecrets.dijiwasanctuaries.com/doc/sacred-bali-experiences-catalogue", "sort": 3, "active": True},
         {"section": "explore", "label": "Our Elixir & Wellness Drinks", "subtitle": "Tonics, elixirs & healthy sips", "icon": "restaurant", "url": "https://bluekarmasecrets.dijiwasanctuaries.com/doc/elixir-menu", "sort": 4, "active": True},
-        {"section": "explore", "label": "Blue Karma SPAs", "subtitle": "Discover our spa sanctuaries", "icon": "concierge", "url": "https://offers.dijiwasanctuaries.com/blue-karma-secrets-spa/", "sort": 5, "active": True},
+        {"section": "explore", "label": "Blue Karma SPAs", "subtitle": "Discover our spa sanctuaries", "icon": "concierge", "url": "https://offers.bluekarmasecrets.com/at/blue-karma-secrets-spa", "sort": 5, "active": True},
         # RETREATS & VENUES
         {"section": "partner", "label": "Host your Retreat with Us", "subtitle": "Partner with us for your retreat", "icon": "concierge", "url": "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-retreat-host", "sort": 1, "active": True},
         {"section": "partner", "label": "Venue Rental", "subtitle": "Spaces for events & gatherings", "icon": "globe", "url": "https://bluekarmasecrets.dijiwasanctuaries.com/doc/blue-karma-wellness-venue-rental", "sort": 2, "active": True},

@@ -18,8 +18,8 @@ NEXT_BASE = os.environ.get("NEXT_BASE", "http://127.0.0.1:3005")  # the Next app
 SLUG = "bluekarmavillage"
 
 # --- Links provided by the client -------------------------------------------
-DIRECTORY = "/books/guest-directory-village/index.html"
-WELLNESS  = "https://offers.dijiwasanctuaries.com/at/blue-karma-wellness"      # placeholder; to be swapped later
+DIRECTORY = "https://offers.bluekarmasecrets.com/at/guest-directory-blue-karma-village"
+WELLNESS  = "https://offers.bluekarmasecrets.com/at/blue-karma-wellness"
 CONCIERGE = "https://bluekarmavillage.gokai.co/"
 BOOK      = "https://booking.dijiwasanctuaries.com/en/offers?hotel=TBVU&utm_source=bkroomqr"
 DEAL      = "https://booking.dijiwasanctuaries.com/en/offers_promo?hotel=TBVU&room_id=RYV&rt=&utm_source=bkroomqr"
