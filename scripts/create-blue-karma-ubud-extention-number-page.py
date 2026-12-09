@@ -114,7 +114,7 @@ def main():
         "brand_name": "BLUE KARMA", "brand_suffix": "SECRETS", "location": "UBUD, BALI",
         "tagline": "Using the telephone in your room, you may reach:",
         "logo": "/assets/blue-karma-mark.png",
-        "backdrop": "/assets/ubud-aerial.webp",
+        "backdrop": "/assets/ubud-extension-hero.webp",
         "footer_title": "Stay a little closer",
         "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,

@@ -1242,7 +1242,8 @@ const extension: Page = {
   location: "UBUD, BALI",
   tagline: "Using the telephone in your room, you may reach:",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/ubud-aerial.webp",
+  // Brass praying-hands incense holder — a quiet, spiritual Bali still life.
+  backdrop: "/assets/ubud-extension-hero.webp",
   footerTitle: "Stay a little closer",
   metaTitle: "Blue Karma Ubud — In-Room Telephone Extensions",
   metaDescription:
