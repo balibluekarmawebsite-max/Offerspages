@@ -1810,6 +1810,46 @@ const oracleYachtButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Wellness — À la Carte Sessions. A 16-page page-flip booklet of
+ * the holistic healing & wellness activities menu (Balinese healing, sound
+ * healing, breathwork, chakra balancing, water-temple purification, …) with a
+ * Download PDF button. Wellness branding + the shared Blue Karma Secrets icon.
+ * Mirrors the live Directus row created by scripts/create-wellness-alacarte-page.py.
+ */
+const wellnessAlacarte: Page = {
+  id: "page-wellness-alacarte",
+  slug: "wellness-alacarte-bk",
+  title: "Wellness",
+  subtitle: "À la carte",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD & UMALAS, BALI",
+  tagline: "Holistic healing & wellness activities.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/blue-karma-wellness-hero.webp",
+  footerTitle: "Begin your healing journey",
+  metaTitle: "Blue Karma Wellness — À la Carte Sessions",
+  metaDescription:
+    "Blue Karma Wellness à la carte — holistic healing and wellness sessions including Balinese healing, sound healing, breathwork, chakra balancing and water-temple purification. Browse the menu and download the PDF.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmawellness/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecretswellness" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+  gallery: Array.from(
+    { length: 16 },
+    (_, i) => `/docs/wellness-alacarte/${String(i + 1).padStart(2, "0")}.webp`,
+  ),
+  pdfUrl: "/docs/wellness-alacarte.pdf",
+};
+
+const wellnessAlacarteButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1834,6 +1874,7 @@ const SEED: Record<string, SeedEntry> = {
   [villageGuestDir.slug]: { page: villageGuestDir, buttons: villageGuestDirButtons },
   [oneCoffeeOneSmile.slug]: { page: oneCoffeeOneSmile, buttons: oneCoffeeOneSmileButtons },
   [oracleYacht.slug]: { page: oracleYacht, buttons: oracleYachtButtons },
+  [wellnessAlacarte.slug]: { page: wellnessAlacarte, buttons: wellnessAlacarteButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
