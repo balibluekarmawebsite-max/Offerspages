@@ -1476,6 +1476,129 @@ const villageExtensionButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Village guest directory ("guest preference") hub — Village (Umalas)
+ * counterpart to the Ubud guest directory. Same three-section layout; links to
+ * the Village outlets (Hiiragi restaurant, Heiwa spa) and the Village extension
+ * card. Mirrors the main Village page's look (same pool backdrop + socials).
+ */
+const villageGuestPref: Page = {
+  id: "page-bkvillage-guest-preference",
+  slug: "blue-karma-village-guest-preference",
+  title: "Blue Karma",
+  subtitle: "Village",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "Everything your stay needs, in one place.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/village-pool.webp",
+  footerTitle: "Stay a little closer",
+  metaTitle: "Blue Karma Village — Guest Directory, Menus & Hotel Info",
+  metaDescription:
+    "Your Blue Karma Village guest directory — breakfast and Hiiragi restaurant menus, Heiwa spa and wellness, the experience book, in-house activities, the hotel map and room phone extensions, all in one place.",
+  status: "published",
+  sections: [
+    { key: "dining", label: "FOOD & DRINK" },
+    { key: "wellness", label: "WELLNESS & SPA" },
+    { key: "stay", label: "DURING YOUR STAY" },
+  ],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmavillage/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmavillage" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/ju3Kq9dEsfYtntKZ6" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361736823" },
+  ],
+};
+
+const villageGuestPrefButtons: Button[] = [
+  // FOOD & DRINK
+  {
+    id: "vgp-breakfast-menu",
+    section: "dining",
+    label: "Breakfast Menu",
+    subtitle: "A fresh start to every morning",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/breakfast-hiiragi",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "vgp-hiiragi-menu",
+    section: "dining",
+    label: "Hiiragi Restaurant Menu",
+    subtitle: "Japanese flavours, Balinese soul",
+    icon: "book",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/hiiragi-menu",
+    sort: 2,
+    active: true,
+  },
+  // WELLNESS & SPA
+  {
+    id: "vgp-spa-menu",
+    section: "wellness",
+    label: "Spa Menu",
+    subtitle: "Treatments at Heiwa Spa",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/heiwa-spa-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "vgp-wellness-menu",
+    section: "wellness",
+    label: "Wellness Menu",
+    subtitle: "Rituals, healing & wellness drinks",
+    icon: "sparkles",
+    url: "https://offers.bluekarmasecrets.com/at/blue-karma-wellness",
+    sort: 2,
+    active: true,
+  },
+  // DURING YOUR STAY
+  {
+    id: "vgp-experience-book",
+    section: "stay",
+    label: "Experience Book",
+    subtitle: "The island, beautifully curated",
+    icon: "experiences",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/experience-blue-karma-village",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "vgp-activity-schedule",
+    section: "stay",
+    label: "In-House Activity Schedule",
+    subtitle: "What's on during your stay",
+    icon: "calendar",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/inhouse-activity-blue-karma-village",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "vgp-hotel-map",
+    section: "stay",
+    label: "Around Hotel Map",
+    subtitle: "Find your way around the sanctuary",
+    icon: "map",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/hotel-map-blue-karma-village",
+    sort: 3,
+    active: true,
+  },
+  {
+    id: "vgp-extensions",
+    section: "stay",
+    label: "Phone Extensions",
+    subtitle: "Front office & restaurant, from your room",
+    icon: "phone",
+    url: "https://offers.bluekarmasecrets.com/at/blue-karma-village-extention-number",
+    sort: 4,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1494,6 +1617,7 @@ const SEED: Record<string, SeedEntry> = {
   [extension.slug]: { page: extension, buttons: extensionButtons },
   [guestPref.slug]: { page: guestPref, buttons: guestPrefButtons },
   [villageExtension.slug]: { page: villageExtension, buttons: villageExtensionButtons },
+  [villageGuestPref.slug]: { page: villageGuestPref, buttons: villageGuestPrefButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
