@@ -87,8 +87,7 @@ def main():
         # Flagship Seminyak aerial — the brand's signature pool-and-villa shot.
         "backdrop": "/assets/seminyak-pool.webp",
         "footer_title": "Bali, as a gentle exhale",
-        "footer_logo": "/assets/dijiwa-logo.webp",
-        "footer_caption": "A COLLECTION OF MEANINGFUL JOURNEYS",
+        "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,
         "meta_title": "Blue Karma Secrets — Boutique Sanctuaries & Yacht in Bali (Seminyak, Ubud & Umalas)",
         "meta_description": "Blue Karma Secrets — a collection of boutique sanctuaries across Bali. Discover Blue Karma Seminyak, Ubud and Village (Umalas), set sail aboard the Oracle Yacht, and experience the essence of Bali.",

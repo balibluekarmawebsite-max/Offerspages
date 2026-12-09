@@ -25,8 +25,6 @@ const seminyak: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/seminyak-pool.webp",
   footerTitle: "Stay a little closer",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   status: "published",
   sections: [
     { key: "featured", label: "A STAY TO REMEMBER", tag: "EXCLUSIVE TO YOU" },
@@ -1096,8 +1094,6 @@ const secrets: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/seminyak-pool.webp",
   footerTitle: "Bali, as a gentle exhale",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   metaTitle:
     "Blue Karma Secrets — Boutique Sanctuaries & Yacht in Bali (Seminyak, Ubud & Umalas)",
   metaDescription:
@@ -1617,8 +1613,6 @@ const seminyakGuestDir: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/seminyak-pool.webp",
   footerTitle: "Stay a little closer",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   metaTitle: "Blue Karma Dijiwa Seminyak — Guest Directory",
   metaDescription:
     "The Blue Karma Dijiwa Seminyak guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay.",
@@ -1668,8 +1662,6 @@ const ubudGuestDir: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/ubud-aerial.webp",
   footerTitle: "Stay a little closer",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   metaTitle: "Blue Karma Dijiwa Ubud — Guest Directory",
   metaDescription:
     "The Blue Karma Dijiwa Ubud guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay.",
@@ -1713,8 +1705,6 @@ const villageGuestDir: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/village-pool.webp",
   footerTitle: "Stay a little closer",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   metaTitle: "Blue Karma Village — Guest Directory",
   metaDescription:
     "The Blue Karma Village guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay in Umalas.",
@@ -1756,8 +1746,6 @@ const oneCoffeeOneSmile: Page = {
   logo: "/assets/blue-karma-mark.png",
   backdrop: "/assets/one-coffee-one-smile-hero.webp",
   footerTitle: "Together, one cup at a time",
-  footerLogo: "/assets/dijiwa-logo.webp",
-  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
   metaTitle: "One Coffee, One Smile — Blue Karma Children Foundation",
   metaDescription:
     "One Coffee, One Smile — the Blue Karma Children Foundation campaign. Every cup shared helps bring a smile to a child in Bali. Read the presentation and download the PDF.",

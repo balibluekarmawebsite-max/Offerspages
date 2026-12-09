@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Exclusive offers, guest directories and direct booking for Blue Karma Dijiwa's boutique hotels and sanctuaries in Bali.",
+    "Exclusive offers, guest directories and direct booking for Blue Karma Secrets' boutique hotels and sanctuaries in Bali.",
   openGraph: {
     type: "website",
     siteName: "Blue Karma Secrets",
