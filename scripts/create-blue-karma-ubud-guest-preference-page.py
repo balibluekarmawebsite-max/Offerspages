@@ -85,7 +85,7 @@ def main():
         "brand_name": "BLUE KARMA", "brand_suffix": "SECRETS", "location": "UBUD, BALI",
         "tagline": "Everything your stay needs, in one place.",
         "logo": "/assets/blue-karma-mark.png",
-        "backdrop": "/assets/ubud-aerial.webp",
+        "backdrop": "/assets/ubud-guest-hero.webp",
         "footer_title": "Stay a little closer",
         "footer_logo": None, "footer_caption": None,
         "theme_primary": None, "theme_bg": None,

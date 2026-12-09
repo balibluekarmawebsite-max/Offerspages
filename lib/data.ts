@@ -1306,7 +1306,8 @@ const guestPref: Page = {
   location: "UBUD, BALI",
   tagline: "Everything your stay needs, in one place.",
   logo: "/assets/blue-karma-mark.png",
-  backdrop: "/assets/ubud-aerial.webp",
+  // Canopy-draped bed — soft, editorial in-room shot.
+  backdrop: "/assets/ubud-guest-hero.webp",
   footerTitle: "Stay a little closer",
   metaTitle: "Blue Karma Ubud — Guest Directory, Menus & Hotel Info",
   metaDescription:
