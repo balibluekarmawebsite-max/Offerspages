@@ -18,7 +18,8 @@ import re, json, sys, os, urllib.request, urllib.error
 BASE = "http://127.0.0.1:8055"
 DIRECTUS_ENV = "/opt/directus/.env"
 NEXT_BASE = os.environ.get("NEXT_BASE", "http://127.0.0.1:3005")
-SLUG = "guest-directory-blue-karma-dijiwa-ubud"
+SLUG = "guest-directory-blue-karma-ubud"
+OLD_SLUG = "guest-directory-blue-karma-dijiwa-ubud"  # pre-rebrand slug, cleaned up below
 
 GALLERY = ["/docs/ubud-guest-directory/%02d.webp" % n for n in range(1, 17)]
 PDF_URL = "/docs/guest-directory-ubud.pdf"
@@ -116,6 +117,19 @@ def main():
             {"type": "phone", "label": "Call us", "url": "tel:+623619081383"},
         ],
     }
+
+    print("== remove old mis-named row (slug used to carry 'dijiwa') ==")
+    c, b = req("GET", BASE + "/items/pages?filter[slug][_eq]=%s&fields=id&limit=1" % OLD_SLUG, token)
+    orows = b.get("data") if isinstance(b, dict) else None
+    if orows:
+        oid = orows[0]["id"]
+        c2, b2 = req("GET", BASE + "/items/buttons?filter[page][_eq]=%s&fields=id&limit=-1" % oid, token)
+        for row in (b2.get("data") or []):
+            req("DELETE", BASE + "/items/buttons/%s" % row["id"], token)
+        req("DELETE", BASE + "/items/pages/%s" % oid, token)
+        print("  removed old page:", OLD_SLUG)
+    else:
+        print("  (no old page found: %s)" % OLD_SLUG)
 
     print("== upsert page ==")
     c, b = req("GET", BASE + "/items/pages?filter[slug][_eq]=%s&fields=id&limit=1" % SLUG, token)

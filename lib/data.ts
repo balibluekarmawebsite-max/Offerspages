@@ -1603,7 +1603,7 @@ const villageGuestPrefButtons: Button[] = [
  */
 const seminyakGuestDir: Page = {
   id: "page-seminyak-guest-directory",
-  slug: "guest-directory-blue-karma-dijiwa-seminyak",
+  slug: "guest-directory-blue-karma-seminyak",
   title: "Blue Karma",
   subtitle: "Seminyak",
   brandName: "BLUE KARMA",
@@ -1652,7 +1652,7 @@ const seminyakGuestDirButtons: Button[] = [];
  */
 const ubudGuestDir: Page = {
   id: "page-ubud-guest-directory",
-  slug: "guest-directory-blue-karma-dijiwa-ubud",
+  slug: "guest-directory-blue-karma-ubud",
   title: "Blue Karma",
   subtitle: "Ubud",
   brandName: "BLUE KARMA",
