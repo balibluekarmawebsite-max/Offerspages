@@ -1737,6 +1737,46 @@ const villageGuestDir: Page = {
 
 const villageGuestDirButtons: Button[] = [];
 
+/**
+ * One Coffee, One Smile — the Blue Karma Children Foundation campaign booklet.
+ * An 8-page page-flip presentation (A4) with a Download PDF button. Uses the
+ * Blue Karma Secrets logo and the shared site icon, matching the guest
+ * directories. Mirrors the live Directus row created by
+ * scripts/create-one-coffee-one-smile-page.py.
+ */
+const oneCoffeeOneSmile: Page = {
+  id: "page-one-coffee-one-smile",
+  slug: "one-coffee-one-smile-blue-karma-secrets",
+  title: "One Coffee",
+  subtitle: "One Smile",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "BALI, INDONESIA",
+  tagline: "One cup of coffee — one child's smile.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/one-coffee-one-smile-hero.webp",
+  footerTitle: "Together, one cup at a time",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  metaTitle: "One Coffee, One Smile — Blue Karma Children Foundation",
+  metaDescription:
+    "One Coffee, One Smile — the Blue Karma Children Foundation campaign. Every cup shared helps bring a smile to a child in Bali. Read the presentation and download the PDF.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmasecrets/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecrets" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+  ],
+  gallery: Array.from(
+    { length: 8 },
+    (_, i) => `/docs/one-coffee-one-smile/${String(i + 1).padStart(2, "0")}.webp`,
+  ),
+  pdfUrl: "/docs/one-coffee-one-smile.pdf",
+};
+
+const oneCoffeeOneSmileButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1759,6 +1799,7 @@ const SEED: Record<string, SeedEntry> = {
   [seminyakGuestDir.slug]: { page: seminyakGuestDir, buttons: seminyakGuestDirButtons },
   [ubudGuestDir.slug]: { page: ubudGuestDir, buttons: ubudGuestDirButtons },
   [villageGuestDir.slug]: { page: villageGuestDir, buttons: villageGuestDirButtons },
+  [oneCoffeeOneSmile.slug]: { page: oneCoffeeOneSmile, buttons: oneCoffeeOneSmileButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
