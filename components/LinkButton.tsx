@@ -11,7 +11,9 @@ export function LinkButton({
   contactUrl?: string;
 }) {
   const Icon = tileIcons[button.icon];
-  const className = `offer-tile${button.featured ? " offer-tile-featured" : ""}`;
+  const className = `offer-tile${button.featured ? " offer-tile-featured" : ""}${
+    button.display ? " offer-tile-static" : ""
+  }`;
 
   const inner = (
     <>
@@ -25,7 +27,9 @@ export function LinkButton({
         )}
       </span>
       <span className="tile-end">
-        {button.url ? (
+        {button.display ? (
+          button.value && <span className="tile-value">{button.value}</span>
+        ) : button.url ? (
           <ArrowUpRight aria-hidden="true" strokeWidth={1.4} />
         ) : (
           <span className="soon-label">Coming soon</span>
@@ -33,6 +37,11 @@ export function LinkButton({
       </span>
     </>
   );
+
+  // Display-only tile (e.g. a phone extension): non-interactive, no link.
+  if (button.display) {
+    return <div className={className}>{inner}</div>;
+  }
 
   if (button.url) {
     return (

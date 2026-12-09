@@ -91,6 +91,8 @@ type DirectusButtonRow = {
   sort: number | null;
   active: boolean;
   featured?: boolean | null;
+  display?: boolean | null;
+  value?: string | null;
   starts_at?: string | null;
   ends_at?: string | null;
 };
@@ -152,6 +154,8 @@ function mapDirectusPage(row: DirectusPageRow): { page: Page; buttons: Button[] 
     sort: b.sort ?? 0,
     active: b.active,
     featured: b.featured ?? false,
+    display: b.display ?? false,
+    value: b.value ?? undefined,
     startsAt: b.starts_at ?? null,
     endsAt: b.ends_at ?? null,
   }));

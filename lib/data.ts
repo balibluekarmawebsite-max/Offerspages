@@ -1225,6 +1225,69 @@ const spasButtons: Button[] = [
   },
 ];
 
+/**
+ * In-room telephone extension directory for Blue Karma Ubud. Non-interactive:
+ * every tile is `display: true` (no link, no chevron) and shows the extension
+ * number in a badge on the right — it is a reference card a guest reads from
+ * their room phone, not a set of links. Slug preserves the original (misspelled
+ * "extention") URL from the old Dijiwa site so existing QR codes/links survive.
+ */
+const extension: Page = {
+  id: "page-bkubud-extension",
+  slug: "blue-karma-ubud-extention-number",
+  title: "Blue Karma",
+  subtitle: "Ubud",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "Using the telephone in your room, you may reach:",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/ubud-aerial.webp",
+  footerTitle: "Stay a little closer",
+  metaTitle: "Blue Karma Ubud — In-Room Telephone Extensions",
+  metaDescription:
+    "Dial from the telephone in your room. In-room extension directory for Blue Karma Ubud — front office, restaurant and guest services at your fingertips.",
+  status: "published",
+  sections: [{ key: "service", label: "AT YOUR SERVICE" }],
+  socialLinks: [
+    {
+      type: "whatsapp",
+      label: "WhatsApp",
+      url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmaubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmaubud.official/" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+623619081383" },
+  ],
+};
+
+const extensionButtons: Button[] = [
+  {
+    id: "ext-front-office",
+    section: "service",
+    label: "Front Office",
+    subtitle: "Reception & guest services",
+    icon: "concierge",
+    display: true,
+    value: "0",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "ext-restaurant",
+    section: "service",
+    label: "Restaurant",
+    subtitle: "Dining, room service & reservations",
+    icon: "restaurant",
+    display: true,
+    value: "120",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1240,6 +1303,7 @@ const SEED: Record<string, SeedEntry> = {
   [wellness.slug]: { page: wellness, buttons: wellnessButtons },
   [secrets.slug]: { page: secrets, buttons: secretsButtons },
   [spas.slug]: { page: spas, buttons: spasButtons },
+  [extension.slug]: { page: extension, buttons: extensionButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {

@@ -19,7 +19,8 @@ export type IconName =
   | "spa"
   | "experiences"
   | "magazine"
-  | "map";
+  | "map"
+  | "phone";
 
 export type SocialType =
   | "whatsapp"
@@ -59,6 +60,11 @@ export type Button = {
   active: boolean;
   /** Inverted cream "hero" tile treatment. */
   featured?: boolean;
+  /** Non-interactive info tile: no link, no chevron, not clickable. Used for
+   * directory rows like in-room phone extensions. Pair with `value`. */
+  display?: boolean;
+  /** Value shown on the right of a `display` tile (e.g. an extension number). */
+  value?: string;
   /** Optional schedule window (ISO strings). */
   startsAt?: string | null;
   endsAt?: string | null;

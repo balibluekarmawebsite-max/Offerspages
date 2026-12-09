@@ -29,6 +29,7 @@ export const tileIcons: Record<IconName, LucideIcon> = {
   experiences: Compass,
   magazine: BookOpen,
   map: MapPin,
+  phone: Phone,
 };
 
 export const socialIcons: Record<SocialType, LucideIcon> = {

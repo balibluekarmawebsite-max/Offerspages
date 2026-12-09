@@ -97,6 +97,13 @@
 .tile-end svg { width: 18px; height: 18px; }
 .soon-label { font-size: 8px; font-weight: 400; color: var(--on-photo-muted); letter-spacing: 0.08em; text-transform: uppercase; }
 
+/* Non-interactive info tile (e.g. in-room phone extensions): no pointer, no
+   hover lift. The right-hand value renders as a gold "dial" badge. */
+.offer-tile-static { cursor: default; }
+.offer-tile-static:hover { background: var(--glass-solid); transform: none; border-color: var(--glass-border); }
+@supports (backdrop-filter: blur(1px)) { .offer-tile-static:hover { background: var(--glass); } }
+.tile-value { font-size: 15px; font-weight: 600; color: var(--detail-gold); letter-spacing: 0.01em; padding: 5px 14px; border-radius: 999px; background: var(--glass-icon); white-space: nowrap; }
+
 .offer-tile-featured { background: var(--featured-surface); color: var(--featured-ink); border-color: var(--featured-surface); }
 .offer-tile-featured .tile-subtitle { color: var(--featured-muted); }
 .offer-tile-featured .soon-label { color: var(--featured-muted); }
