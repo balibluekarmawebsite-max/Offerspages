@@ -1077,6 +1077,88 @@ const wellnessButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Secrets — the master brand hub. The top-level landing page that
+ * ties the whole collection together: the three Bali sanctuaries (Seminyak,
+ * Ubud, Village/Umalas) plus the Oracle Yacht. Uses the flagship Seminyak
+ * aerial as its backdrop and the brand's own "Ethnic · Ethic · Chic" voice.
+ * Mirrors the live Directus row created by scripts/create-blue-karma-secrets-page.py.
+ */
+const secrets: Page = {
+  id: "page-blue-karma-secrets",
+  slug: "blue-karma-secrets",
+  title: "Blue Karma",
+  subtitle: "Secrets",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "BALI, INDONESIA",
+  tagline: "Experience the essence of Bali.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/seminyak-pool.webp",
+  footerTitle: "Bali, as a gentle exhale",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  metaTitle:
+    "Blue Karma Secrets — Boutique Sanctuaries & Yacht in Bali (Seminyak, Ubud & Umalas)",
+  metaDescription:
+    "Blue Karma Secrets — a collection of boutique sanctuaries across Bali. Discover Blue Karma Seminyak, Ubud and Village (Umalas), set sail aboard the Oracle Yacht, and experience the essence of Bali.",
+  status: "published",
+  sections: [
+    { key: "stays", label: "OUR SANCTUARIES", tag: "STAY WITH US" },
+    { key: "sail", label: "SET SAIL", tag: "BEYOND BALI" },
+  ],
+  socialLinks: [
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmasecrets/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecrets" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+  ],
+};
+
+const secretsButtons: Button[] = [
+  // OUR SANCTUARIES
+  {
+    id: "secrets-seminyak",
+    section: "stays",
+    label: "Blue Karma Seminyak",
+    subtitle: "Our Seminyak sanctuary",
+    icon: "concierge",
+    url: "https://offers.bluekarmasecrets.com/at/bluekarmaseminyak",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "secrets-ubud",
+    section: "stays",
+    label: "Blue Karma Ubud",
+    subtitle: "Our Ubud sanctuary",
+    icon: "concierge",
+    url: "https://offers.bluekarmasecrets.com/at/bluekarmaubud",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "secrets-village",
+    section: "stays",
+    label: "Blue Karma Village",
+    subtitle: "Our Umalas village · One MICHELIN Key",
+    icon: "concierge",
+    url: "https://offers.bluekarmasecrets.com/at/bluekarmavillage",
+    sort: 3,
+    active: true,
+  },
+  // SET SAIL
+  {
+    id: "secrets-oracle",
+    section: "sail",
+    label: "Oracle Yacht",
+    subtitle: "Sail the Indonesian seas",
+    icon: "experiences",
+    url: "https://oracleyacht.com/",
+    sort: 1,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1090,6 +1172,7 @@ const SEED: Record<string, SeedEntry> = {
   [flyingBamboo.slug]: { page: flyingBamboo, buttons: flyingBambooButtons },
   [heiwa.slug]: { page: heiwa, buttons: heiwaButtons },
   [wellness.slug]: { page: wellness, buttons: wellnessButtons },
+  [secrets.slug]: { page: secrets, buttons: secretsButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
