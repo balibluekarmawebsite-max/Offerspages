@@ -1651,6 +1651,51 @@ const seminyakGuestDir: Page = {
 
 const seminyakGuestDirButtons: Button[] = [];
 
+/**
+ * Blue Karma Dijiwa Ubud guest directory — the Ubud counterpart to the Seminyak
+ * booklet: a 16-page PDF rendered to one image per page and shown as a page-flip
+ * book, with the source PDF offered as a download.
+ */
+const ubudGuestDir: Page = {
+  id: "page-ubud-guest-directory",
+  slug: "guest-directory-blue-karma-dijiwa-ubud",
+  title: "Blue Karma",
+  subtitle: "Ubud",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "Your guest directory — everything for your stay.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/ubud-aerial.webp",
+  footerTitle: "Stay a little closer",
+  footerLogo: "/assets/dijiwa-logo.webp",
+  footerCaption: "A COLLECTION OF MEANINGFUL JOURNEYS",
+  metaTitle: "Blue Karma Dijiwa Ubud — Guest Directory",
+  metaDescription:
+    "The Blue Karma Dijiwa Ubud guest directory — welcome letter, services, dining, spa, experiences and hotel information for your stay.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    {
+      type: "whatsapp",
+      label: "WhatsApp",
+      url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmaubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmaubud.official/" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+623619081383" },
+  ],
+  gallery: Array.from(
+    { length: 16 },
+    (_, i) => `/docs/ubud-guest-directory/${String(i + 1).padStart(2, "0")}.webp`,
+  ),
+  pdfUrl: "/docs/guest-directory-ubud.pdf",
+};
+
+const ubudGuestDirButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1671,6 +1716,7 @@ const SEED: Record<string, SeedEntry> = {
   [villageExtension.slug]: { page: villageExtension, buttons: villageExtensionButtons },
   [villageGuestPref.slug]: { page: villageGuestPref, buttons: villageGuestPrefButtons },
   [seminyakGuestDir.slug]: { page: seminyakGuestDir, buttons: seminyakGuestDirButtons },
+  [ubudGuestDir.slug]: { page: ubudGuestDir, buttons: ubudGuestDirButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
