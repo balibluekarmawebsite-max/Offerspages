@@ -1289,6 +1289,134 @@ const extensionButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Ubud guest directory ("guest preference") hub — the in-room
+ * landing page that points guests to menus, wellness, the experience book,
+ * activity schedule, hotel map and the room-phone extensions. Mirrors the
+ * main Ubud page's look (same backdrop + socials); links out to the Dijiwa
+ * doc viewer for the PDF-style menus/books.
+ */
+const guestPref: Page = {
+  id: "page-bkubud-guest-preference",
+  slug: "blue-karma-ubud-guest-preference",
+  title: "Blue Karma",
+  subtitle: "Ubud",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD, BALI",
+  tagline: "Everything your stay needs, in one place.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/ubud-aerial.webp",
+  footerTitle: "Stay a little closer",
+  metaTitle: "Blue Karma Ubud — Guest Directory, Menus & Hotel Info",
+  metaDescription:
+    "Your Blue Karma Ubud guest directory — breakfast and restaurant menus, spa and wellness, the experience book, in-house activities, the hotel map and room phone extensions, all in one place.",
+  status: "published",
+  sections: [
+    { key: "dining", label: "FOOD & DRINK" },
+    { key: "wellness", label: "WELLNESS & SPA" },
+    { key: "stay", label: "DURING YOUR STAY" },
+  ],
+  socialLinks: [
+    {
+      type: "whatsapp",
+      label: "WhatsApp",
+      url: "https://api.whatsapp.com/send/?phone=6281990071888",
+    },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmaubud/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmaubud.official/" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/PR69y7W5SoPBeGVJ9" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+623619081383" },
+  ],
+};
+
+const guestPrefButtons: Button[] = [
+  // FOOD & DRINK
+  {
+    id: "gp-breakfast-menu",
+    section: "dining",
+    label: "Breakfast Menu",
+    subtitle: "A fresh start to every morning",
+    icon: "restaurant",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/botanist-breakfast-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "gp-botanist-menu",
+    section: "dining",
+    label: "Botanist Restaurant Menu",
+    subtitle: "Good food. Beautiful moments.",
+    icon: "book",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/botanist-menu",
+    sort: 2,
+    active: true,
+  },
+  // WELLNESS & SPA
+  {
+    id: "gp-spa-menu",
+    section: "wellness",
+    label: "Spa Menu",
+    subtitle: "Treatments at Flying Bamboo Spa",
+    icon: "spa",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/flying-bamboo-spa-menu",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "gp-wellness-menu",
+    section: "wellness",
+    label: "Wellness Menu",
+    subtitle: "Rituals, healing & wellness drinks",
+    icon: "sparkles",
+    url: "https://offers.bluekarmasecrets.com/at/blue-karma-wellness",
+    sort: 2,
+    active: true,
+  },
+  // DURING YOUR STAY
+  {
+    id: "gp-experience-book",
+    section: "stay",
+    label: "Experience Book",
+    subtitle: "The island, beautifully curated",
+    icon: "experiences",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/experience-blue-karma-ubud",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "gp-activity-schedule",
+    section: "stay",
+    label: "In-House Activity Schedule",
+    subtitle: "What's on during your stay",
+    icon: "calendar",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/inhouse-activity-blue-karma-ubud",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "gp-hotel-map",
+    section: "stay",
+    label: "Around Hotel Map",
+    subtitle: "Find your way around the sanctuary",
+    icon: "map",
+    url: "https://bluekarmasecrets.dijiwasanctuaries.com/doc/hotel-map-blue-karma-ubud",
+    sort: 3,
+    active: true,
+  },
+  {
+    id: "gp-extensions",
+    section: "stay",
+    label: "Phone Extensions",
+    subtitle: "Front office & restaurant, from your room",
+    icon: "phone",
+    url: "https://offers.bluekarmasecrets.com/at/blue-karma-ubud-extention-number",
+    sort: 4,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1305,6 +1433,7 @@ const SEED: Record<string, SeedEntry> = {
   [secrets.slug]: { page: secrets, buttons: secretsButtons },
   [spas.slug]: { page: spas, buttons: spasButtons },
   [extension.slug]: { page: extension, buttons: extensionButtons },
+  [guestPref.slug]: { page: guestPref, buttons: guestPrefButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
