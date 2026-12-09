@@ -1850,6 +1850,46 @@ const wellnessAlacarte: Page = {
 
 const wellnessAlacarteButtons: Button[] = [];
 
+/**
+ * Blue Karma Wellness — Retreat Group Sessions & Workshops. An 8-page page-flip
+ * booklet of the collective sessions menu (Balinese blessing ceremonies,
+ * cultural workshops with a traditional healer, group healing, …) with a
+ * Download PDF button. Wellness branding + the shared Blue Karma Secrets icon.
+ * Mirrors the live Directus row created by scripts/create-wellness-retreat-group-page.py.
+ */
+const wellnessRetreatGroup: Page = {
+  id: "page-wellness-retreat-group",
+  slug: "wellness-retreat-group-bk",
+  title: "Group Sessions",
+  subtitle: "& Workshops",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UBUD & UMALAS, BALI",
+  tagline: "Collective rituals, healing ceremonies & cultural workshops.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/blue-karma-wellness-hero.webp",
+  footerTitle: "Begin your healing journey",
+  metaTitle: "Blue Karma Wellness — Retreat Group Sessions & Workshops",
+  metaDescription:
+    "Blue Karma Wellness retreat group sessions & workshops — collective Balinese blessing ceremonies, group healing and cultural workshops with a traditional healer. Browse the menu and download the PDF.",
+  status: "published",
+  sections: [],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmawellness/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecretswellness" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+6281990071888" },
+  ],
+  gallery: Array.from(
+    { length: 8 },
+    (_, i) => `/docs/wellness-retreat-group/${String(i + 1).padStart(2, "0")}.webp`,
+  ),
+  pdfUrl: "/docs/wellness-retreat-group.pdf",
+};
+
+const wellnessRetreatGroupButtons: Button[] = [];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1875,6 +1915,7 @@ const SEED: Record<string, SeedEntry> = {
   [oneCoffeeOneSmile.slug]: { page: oneCoffeeOneSmile, buttons: oneCoffeeOneSmileButtons },
   [oracleYacht.slug]: { page: oracleYacht, buttons: oracleYachtButtons },
   [wellnessAlacarte.slug]: { page: wellnessAlacarte, buttons: wellnessAlacarteButtons },
+  [wellnessRetreatGroup.slug]: { page: wellnessRetreatGroup, buttons: wellnessRetreatGroupButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
