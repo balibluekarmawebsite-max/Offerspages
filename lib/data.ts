@@ -1418,6 +1418,64 @@ const guestPrefButtons: Button[] = [
   },
 ];
 
+/**
+ * In-room telephone extension directory for Blue Karma Village (Umalas) —
+ * same non-clickable display-tile card as the Ubud extension page, with
+ * Village's own socials/backdrop. Slug keeps the original "extention"
+ * spelling from the old Dijiwa URL.
+ */
+const villageExtension: Page = {
+  id: "page-bkvillage-extension",
+  slug: "blue-karma-village-extention-number",
+  title: "Blue Karma",
+  subtitle: "Village",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "UMALAS, BALI",
+  tagline: "Using the telephone in your room, you may reach:",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/village-pool.webp",
+  footerTitle: "Stay a little closer",
+  metaTitle: "Blue Karma Village — In-Room Telephone Extensions",
+  metaDescription:
+    "Dial from the telephone in your room. In-room extension directory for Blue Karma Village, Umalas — front office and restaurant at your fingertips.",
+  status: "published",
+  sections: [{ key: "service", label: "AT YOUR SERVICE" }],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmavillage/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmavillage" },
+    { type: "map", label: "Find us on the map", url: "https://maps.app.goo.gl/ju3Kq9dEsfYtntKZ6" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361736823" },
+  ],
+};
+
+const villageExtensionButtons: Button[] = [
+  {
+    id: "vext-front-office",
+    section: "service",
+    label: "Front Office",
+    subtitle: "Reception & guest services",
+    icon: "concierge",
+    display: true,
+    value: "0",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "vext-restaurant",
+    section: "service",
+    label: "Restaurant",
+    subtitle: "Dining, room service & reservations",
+    icon: "restaurant",
+    display: true,
+    value: "101",
+    sort: 2,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1435,6 +1493,7 @@ const SEED: Record<string, SeedEntry> = {
   [spas.slug]: { page: spas, buttons: spasButtons },
   [extension.slug]: { page: extension, buttons: extensionButtons },
   [guestPref.slug]: { page: guestPref, buttons: guestPrefButtons },
+  [villageExtension.slug]: { page: villageExtension, buttons: villageExtensionButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
