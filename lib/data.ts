@@ -1765,6 +1765,51 @@ const oneCoffeeOneSmile: Page = {
 
 const oneCoffeeOneSmileButtons: Button[] = [];
 
+/**
+ * Oracle Yacht — the collection's private phinisi. A single-link landing page:
+ * one "Visit Our Website" tile plus the yacht's own contact channels. Its own
+ * enso brand mark and a photo of "The Oracle" at anchor. Mirrors the live
+ * Directus row created by scripts/create-oracle-yacht-page.py.
+ */
+const oracleYacht: Page = {
+  id: "page-oracle-yacht",
+  slug: "oracleyacht",
+  title: "Oracle",
+  subtitle: "Yacht",
+  brandName: "ORACLE",
+  brandSuffix: "YACHT",
+  location: "BALI, INDONESIA",
+  tagline: "Sail the Indonesian seas aboard a private phinisi.",
+  logo: "/assets/oracle-yacht-mark.png",
+  backdrop: "/assets/oracle-yacht-hero.webp",
+  footerTitle: "Your voyage begins here",
+  metaTitle: "Oracle Yacht — Private Phinisi Charter in Indonesia",
+  metaDescription:
+    "Oracle Yacht — a private phinisi sailing Bali, Komodo and the Indonesian seas. Visit the website and get in touch to plan your cruise.",
+  status: "published",
+  sections: [{ key: "visit", label: "SET SAIL" }],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://wa.me/6282210164955?text=Hello%20Oracle%20Yacht.%20I%20am%20interested%20in%20a%20cruise.%20Can%20you%20please%20share%20some%20more%20information%20with%20me?" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/oracleyacht/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/oracleyacht" },
+    { type: "email", label: "Email us", url: "mailto:info@oracleyacht.com" },
+    { type: "phone", label: "Call us", url: "tel:+62361737898" },
+  ],
+};
+
+const oracleYachtButtons: Button[] = [
+  {
+    id: "oracle-website",
+    section: "visit",
+    label: "Visit Our Website",
+    subtitle: "oracleyacht.com",
+    icon: "globe",
+    url: "https://oracleyacht.com/",
+    sort: 1,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1788,6 +1833,7 @@ const SEED: Record<string, SeedEntry> = {
   [ubudGuestDir.slug]: { page: ubudGuestDir, buttons: ubudGuestDirButtons },
   [villageGuestDir.slug]: { page: villageGuestDir, buttons: villageGuestDirButtons },
   [oneCoffeeOneSmile.slug]: { page: oneCoffeeOneSmile, buttons: oneCoffeeOneSmileButtons },
+  [oracleYacht.slug]: { page: oracleYacht, buttons: oracleYachtButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
