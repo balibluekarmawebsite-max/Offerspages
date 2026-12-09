@@ -1159,6 +1159,72 @@ const secretsButtons: Button[] = [
   },
 ];
 
+/**
+ * Blue Karma Secrets Spas — the spa collection hub. Links the group's three
+ * spa sanctuaries: Mudara (Seminyak), Heiwa (Umalas) and Flying Bamboo (Ubud).
+ * This is the new-site home for the old "Blue Karma SPAs" directory link.
+ * Mirrors the live Directus row created by scripts/create-blue-karma-secrets-spa-page.py.
+ */
+const spas: Page = {
+  id: "page-blue-karma-secrets-spa",
+  slug: "blue-karma-secrets-spa",
+  title: "Blue Karma",
+  subtitle: "Spas",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "BALI, INDONESIA",
+  tagline: "Three sanctuaries of calm, across Bali.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/heiwa-hero.webp",
+  footerTitle: "Unwind with us",
+  metaTitle:
+    "Blue Karma Secrets Spas — Mudara, Heiwa & Flying Bamboo | Bali Spa & Massage",
+  metaDescription:
+    "Blue Karma Secrets spa collection — three sanctuaries of calm across Bali. Book Balinese and Japanese-inspired treatments at Mudara Spa (Seminyak), Heiwa Spa (Umalas) and Flying Bamboo Spa (Ubud).",
+  status: "published",
+  sections: [{ key: "spas", label: "OUR SPAS", tag: "UNWIND WITH US" }],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmasecrets/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecrets" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+  ],
+};
+
+const spasButtons: Button[] = [
+  // OUR SPAS
+  {
+    id: "spas-mudara",
+    section: "spas",
+    label: "Mudara Spa",
+    subtitle: "Balinese rituals in Seminyak",
+    icon: "spa",
+    url: "https://offers.bluekarmasecrets.com/at/mudara-spa",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "spas-heiwa",
+    section: "spas",
+    label: "Heiwa Spa",
+    subtitle: "A Zen sanctuary in Umalas",
+    icon: "spa",
+    url: "https://offers.bluekarmasecrets.com/at/heiwa-spa",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "spas-flying-bamboo",
+    section: "spas",
+    label: "Flying Bamboo Spa",
+    subtitle: "Jungle calm in Ubud",
+    icon: "spa",
+    url: "https://offers.bluekarmasecrets.com/at/flying-bamboo-spa",
+    sort: 3,
+    active: true,
+  },
+];
+
 type SeedEntry = { page: Page; buttons: Button[] };
 
 const SEED: Record<string, SeedEntry> = {
@@ -1173,6 +1239,7 @@ const SEED: Record<string, SeedEntry> = {
   [heiwa.slug]: { page: heiwa, buttons: heiwaButtons },
   [wellness.slug]: { page: wellness, buttons: wellnessButtons },
   [secrets.slug]: { page: secrets, buttons: secretsButtons },
+  [spas.slug]: { page: spas, buttons: spasButtons },
 };
 
 export function getSeedEntry(slug: string): SeedEntry | null {
