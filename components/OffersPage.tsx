@@ -3,6 +3,7 @@ import type { ResolvedPage } from "@/lib/types";
 import { PageHeader, PageTopbar } from "./PageHeader";
 import { LinkButton } from "./LinkButton";
 import { SocialBar } from "./SocialBar";
+import { Flipbook } from "./Flipbook";
 
 export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
   const { page, groups } = resolved;
@@ -34,27 +35,8 @@ export function OffersPage({ resolved }: { resolved: ResolvedPage }) {
         <PageHeader page={page} />
 
         {page.gallery && page.gallery.length > 0 && (
-          <section className="doc-booklet" aria-label="Guest directory">
-            {page.gallery.map((src, i) => (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                key={i}
-                src={src}
-                alt={`Page ${i + 1}`}
-                className="doc-page"
-                loading={i < 2 ? "eager" : "lazy"}
-              />
-            ))}
-            {page.pdfUrl && (
-              <a
-                className="doc-download"
-                href={page.pdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download PDF
-              </a>
-            )}
+          <section aria-label="Guest directory">
+            <Flipbook pages={page.gallery} pdfUrl={page.pdfUrl} />
           </section>
         )}
 
