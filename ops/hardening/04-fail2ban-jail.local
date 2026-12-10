@@ -1,0 +1,22 @@
+# fail2ban jail config -> install as /etc/fail2ban/jail.local
+# EDIT `ignoreip` below to include your own IP so you can never ban yourself.
+# Apply with: sudo systemctl enable --now fail2ban
+
+[DEFAULT]
+# Never ban localhost or your own trusted IPs. REPLACE the last entry.
+ignoreip = 127.0.0.1/8 ::1 YOUR.OFFICE.IP.HERE
+
+# After `maxretry` failures within `findtime`, ban for `bantime`.
+findtime = 10m
+bantime  = 1h
+# Repeat offenders get longer bans.
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 1w
+
+[sshd]
+enabled  = true
+port     = ssh
+maxretry = 5
+# Uses the systemd journal on modern Debian/Ubuntu.
+backend  = systemd
