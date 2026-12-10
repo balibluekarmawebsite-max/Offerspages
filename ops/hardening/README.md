@@ -22,6 +22,7 @@ Run commands as root over SSH from `/opt/offerspages/ops/hardening/`.
 | **MySQL** | `bind-address=127.0.0.1` in `/etc/my.cnf` → binds to localhost | `ss -tlnp \| grep 3306` → `127.0.0.1:3306` |
 | **CSF firewall + LFD** | Installed `cpanel-csf`; `TESTING=0`; port 26 added; LFD auto-bans brute-force | `csf -v`; `systemctl is-active lfd` |
 | **Key-only SSH** | `99-hardening.conf`: `PasswordAuthentication no` + `PermitRootLogin prohibit-password` | `sshd -T \| grep passwordauth` → `no` |
+| **Revalidate secret + CMS 2FA** | Strong `REVALIDATE_SECRET` in `.env.local`; Directus admin 2FA enabled | — |
 
 Directus (`8055`) and MySQL (`3306`) were listening on `0.0.0.0` with **no
 firewall** (iptables INPUT policy ACCEPT). They are now localhost-only, so they
@@ -94,11 +95,14 @@ A single server can't absorb a real DDoS; Cloudflare can. cPanel-specific notes:
   discoverable — so also do step 1 (CSF) rather than relying on Cloudflare to
   hide the server.
 
-### 4. Secrets & CMS
+### 4. Secrets & CMS — ✅ DONE
 
-- Ensure `/opt/offerspages/.env` has a strong `REVALIDATE_SECRET`
-  (`openssl rand -hex 32`), not `change-me`, then `pm2 restart offerspages`.
-- Directus admin: strong password + enable **2FA**. Keep Directus updated.
+- `REVALIDATE_SECRET` in `/opt/offerspages/.env.local` is a strong value (not
+  `change-me`). Note: real config lives in `.env.local`, which Next.js loads
+  ahead of `.env`. To rotate: `openssl rand -hex 32` → update `.env.local` →
+  `pm2 restart offerspages`.
+- Directus admin **2FA enabled**. Keep the admin password strong/unique and
+  Directus patched.
 
 ### 5. Backups
 
