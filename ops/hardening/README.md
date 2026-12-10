@@ -21,6 +21,7 @@ Run commands as root over SSH from `/opt/offerspages/ops/hardening/`.
 | **Directus** | `HOST="127.0.0.1"` in `/opt/directus/.env` → binds to localhost | `ss -tlnp \| grep 8055` → `127.0.0.1:8055` |
 | **MySQL** | `bind-address=127.0.0.1` in `/etc/my.cnf` → binds to localhost | `ss -tlnp \| grep 3306` → `127.0.0.1:3306` |
 | **CSF firewall + LFD** | Installed `cpanel-csf`; `TESTING=0`; port 26 added; LFD auto-bans brute-force | `csf -v`; `systemctl is-active lfd` |
+| **Key-only SSH** | `99-hardening.conf`: `PasswordAuthentication no` + `PermitRootLogin prohibit-password` | `sshd -T \| grep passwordauth` → `no` |
 
 Directus (`8055`) and MySQL (`3306`) were listening on `0.0.0.0` with **no
 firewall** (iptables INPUT policy ACCEPT). They are now localhost-only, so they
@@ -66,18 +67,17 @@ What we configured on this server:
 Handy: `csf -e` enable · `csf -x` emergency disable/flush · `csf -g <ip>` why an
 IP is blocked · `csf -a <ip>` allow · `csf -d <ip>` deny · `csf -t` temp blocks.
 
-### 2. SSH: key-based login only
+### 2. SSH: key-based login only — ✅ DONE
 
-Removes password brute-force entirely. **Only after** you've confirmed you can
-SSH in with a key (WHM → "Manage root's SSH Keys" can generate/authorize one):
+Password SSH is off; root logs in by key only. What we did:
+- On the Mac: `ssh-keygen -t ed25519`, then `ssh-copy-id root@server.bluekarmasecrets.com`.
+- On the server: created `/etc/ssh/sshd_config.d/99-hardening.conf` with
+  `PasswordAuthentication no` + `PermitRootLogin prohibit-password`, then
+  `sshd -t && systemctl reload sshd`.
+- Verified: key login works; forcing password → `Permission denied (publickey,...)`.
 
-```bash
-cp /opt/offerspages/ops/hardening/06-sshd-hardening.conf /etc/ssh/sshd_config.d/99-hardening.conf
-sshd -t && systemctl reload sshd
-```
-
-> ⚠️ Lockout risk — this disables passwords. Test a new session before closing
-> the current one. Undo: delete that file and `systemctl reload sshd`.
+> Undo (from an open session): `rm /etc/ssh/sshd_config.d/99-hardening.conf && systemctl reload sshd`.
+> macOS tip: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` stores the passphrase so logins don't prompt.
 
 ### 3. Cloudflare for the website (DDoS + WAF)
 
