@@ -20,6 +20,7 @@ Run commands as root over SSH from `/opt/offerspages/ops/hardening/`.
 | Revalidate endpoint | Timing-safe secret, fail-closed, size cap, slug validation | — |
 | **Directus** | `HOST="127.0.0.1"` in `/opt/directus/.env` → binds to localhost | `ss -tlnp \| grep 8055` → `127.0.0.1:8055` |
 | **MySQL** | `bind-address=127.0.0.1` in `/etc/my.cnf` → binds to localhost | `ss -tlnp \| grep 3306` → `127.0.0.1:3306` |
+| **CSF firewall + LFD** | Installed `cpanel-csf`; `TESTING=0`; port 26 added; LFD auto-bans brute-force | `csf -v`; `systemctl is-active lfd` |
 
 Directus (`8055`) and MySQL (`3306`) were listening on `0.0.0.0` with **no
 firewall** (iptables INPUT policy ACCEPT). They are now localhost-only, so they
@@ -41,24 +42,29 @@ cp /etc/my.cnf.bak.* /etc/my.cnf && /scripts/restartsrv_mysql
 
 ## ⬜ Recommended next steps (in priority order)
 
-### 1. CSF firewall + LFD (this box has no firewall yet)
+### 1. CSF firewall + LFD — ✅ DONE
 
-CSF (ConfigServer Security & Firewall) is the standard cPanel firewall. It gives
-you default-deny inbound, knows cPanel's ports, and LFD adds brute-force banning
-(SSH, mail, FTP) on top of cPHulk. It installs in **TESTING mode** so you can't
-lock yourself out.
+The original ConfigServer shut down (Aug 2025) and `download.configserver.com`
+is gone — do **not** use that download. On cPanel, install cPanel's maintained
+fork from its own repo instead:
 
 ```bash
-cd /usr/src && rm -f csf.tgz && wget https://download.configserver.com/csf.tgz
-tar -xzf csf.tgz && cd csf && sh install.sh
+yum info cpanel-csf         # confirm available
+yum install cpanel-csf -y   # installs in TESTING mode; auto-whitelists your SSH IP
 ```
 
-After install:
-- Confirm SSH port 22 is in `TCP_IN` (default yes) — **do not remove it.**
-- Leave `8055`/`3306` **out** of `TCP_IN` (they're localhost-only now anyway).
-- Keep `TESTING = 1`, run `csf -r`, open a NEW SSH session to confirm access,
-  then set `TESTING = 0` in `/etc/csf/csf.conf` and `csf -r`.
-- Manage it in WHM → "ConfigServer Security & Firewall".
+What we configured on this server:
+- Added port **26** (exim alt submission) to `TCP_IN`. Left `8055`, `3306`,
+  `3000`, `3005`, `111` blocked — Directus/MySQL are localhost-only and the Next
+  app ports are reached via Apache. DNS is safe (`53` is in `TCP_IN` and `UDP_IN`).
+- Verified services, then set `TESTING = 0` and reloaded (`csf -r`).
+- `lfd` ends up `active`. Gotcha: its *first* start can be KILLed by a systemd
+  timeout while it downloads the GeoIP country DB — just re-run `csf -e` once the
+  DB is cached (or raise `TimeoutStartSec` in the lfd unit).
+- Manage in WHM → Plugins → "ConfigServer Security & Firewall".
+
+Handy: `csf -e` enable · `csf -x` emergency disable/flush · `csf -g <ip>` why an
+IP is blocked · `csf -a <ip>` allow · `csf -d <ip>` deny · `csf -t` temp blocks.
 
 ### 2. SSH: key-based login only
 
