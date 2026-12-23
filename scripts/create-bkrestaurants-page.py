@@ -66,13 +66,36 @@ def ensure_field(token, collection, field, ftype, interface, note):
 
 
 def main():
-    env = read_env_vals(DIRECTUS_ENV, ("ADMIN_EMAIL", "ADMIN_PASSWORD"))
-    c, b = req("POST", BASE + "/auth/login",
-               body={"email": env.get("ADMIN_EMAIL", ""), "password": env.get("ADMIN_PASSWORD", "")})
-    token = (b.get("data") or {}).get("access_token") if isinstance(b, dict) else None
-    if not token:
-        print("LOGIN FAILED:", c, json.dumps(b)[:200]); sys.exit(1)
-    print("Logged in OK.")
+    # Auth. The admin account has 2FA enabled, so a plain email+password login is
+    # rejected with INVALID_OTP. Two supported ways in:
+    #   1. Static token:  DIRECTUS_ADMIN_TOKEN=<token> python3 scripts/create-bkrestaurants-page.py
+    #      (or an ADMIN_TOKEN=... line in /opt/directus/.env) — bypasses 2FA.
+    #   2. One-time code: DIRECTUS_OTP=123456 python3 scripts/create-bkrestaurants-page.py
+    #      (the current 6-digit code from your authenticator; it rotates every 30s).
+    token = os.environ.get("DIRECTUS_ADMIN_TOKEN", "").strip() \
+        or read_env_vals(DIRECTUS_ENV, ("ADMIN_TOKEN",)).get("ADMIN_TOKEN", "").strip()
+    if token:
+        print("Using static admin token.")
+    else:
+        env = read_env_vals(DIRECTUS_ENV, ("ADMIN_EMAIL", "ADMIN_PASSWORD"))
+        body = {"email": env.get("ADMIN_EMAIL", ""), "password": env.get("ADMIN_PASSWORD", "")}
+        otp = os.environ.get("DIRECTUS_OTP", "").strip()
+        if otp:
+            body["otp"] = otp
+        c, b = req("POST", BASE + "/auth/login", body=body)
+        token = (b.get("data") or {}).get("access_token") if isinstance(b, dict) else None
+        if not token:
+            code = None
+            if isinstance(b, dict):
+                code = ((b.get("errors") or [{}])[0].get("extensions") or {}).get("code")
+            print("LOGIN FAILED:", c, json.dumps(b)[:200])
+            if code == "INVALID_OTP" or (code == "INVALID_CREDENTIALS" and not otp):
+                print("\nThe Directus admin has 2FA enabled. Re-run with the current 6-digit code,")
+                print("e.g.:  DIRECTUS_OTP=123456 python3 scripts/create-bkrestaurants-page.py")
+                print("(the code rotates every 30s, so run it promptly). Or use a static token:")
+                print("       DIRECTUS_ADMIN_TOKEN=<token> python3 scripts/create-bkrestaurants-page.py")
+            sys.exit(1)
+        print("Logged in OK.")
 
     print("== ensure SEO override fields ==")
     ensure_field(token, "pages", "meta_title", "string", "input",
