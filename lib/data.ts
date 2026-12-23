@@ -1222,6 +1222,73 @@ const spasButtons: Button[] = [
 ];
 
 /**
+ * Blue Karma Secrets Restaurants — the dining collection hub. Links the group's
+ * three restaurants: BKeto Bali (Seminyak), Botanist (Ubud) and Hiiragi (Umalas,
+ * where Japan meets Peru). Same hub pattern as blue-karma-secrets /
+ * blue-karma-secrets-spa: each button opens that restaurant's own offers page on
+ * this site. Mirrors the live Directus row created by scripts/create-bkrestaurants-page.py.
+ */
+const bkRestaurants: Page = {
+  id: "page-bkrestaurants",
+  slug: "bkrestaurants",
+  title: "Blue Karma",
+  subtitle: "Restaurants",
+  brandName: "BLUE KARMA",
+  brandSuffix: "SECRETS",
+  location: "BALI, INDONESIA",
+  tagline: "A seat at every table, across Bali.",
+  logo: "/assets/blue-karma-mark.png",
+  backdrop: "/assets/bketo-hero.webp",
+  footerTitle: "A seat at our table",
+  metaTitle:
+    "Blue Karma Secrets Restaurants — BKeto, Botanist & Hiiragi | Dining in Bali",
+  metaDescription:
+    "Blue Karma Secrets dining collection — three restaurants across Bali. Reserve a table and explore the menus at BKeto Bali (Seminyak), Botanist (Ubud) and Hiiragi (Umalas).",
+  status: "published",
+  sections: [{ key: "restaurants", label: "OUR RESTAURANTS", tag: "DINE WITH US" }],
+  socialLinks: [
+    { type: "whatsapp", label: "WhatsApp", url: "https://api.whatsapp.com/send/?phone=6281990071888" },
+    { type: "instagram", label: "Instagram", url: "https://www.instagram.com/bluekarmasecrets/" },
+    { type: "facebook", label: "Facebook", url: "https://www.facebook.com/bluekarmasecrets" },
+    { type: "email", label: "Email us", url: "mailto:reservation@bluekarmasecrets.com" },
+  ],
+};
+
+const bkRestaurantsButtons: Button[] = [
+  // OUR RESTAURANTS
+  {
+    id: "bkrestaurants-bketo",
+    section: "restaurants",
+    label: "BKeto Bali Restaurant",
+    subtitle: "Seminyak · Good food, beautiful moments",
+    icon: "restaurant",
+    url: "https://offers.bluekarmasecrets.com/at/bketo-bali",
+    sort: 1,
+    active: true,
+  },
+  {
+    id: "bkrestaurants-botanist",
+    section: "restaurants",
+    label: "Botanist Restaurant Ubud",
+    subtitle: "Ubud · Nourished by nature",
+    icon: "restaurant",
+    url: "https://offers.bluekarmasecrets.com/at/botanist-ubud",
+    sort: 2,
+    active: true,
+  },
+  {
+    id: "bkrestaurants-hiiragi",
+    section: "restaurants",
+    label: "Hiiragi Restaurant",
+    subtitle: "Umalas · Where Japan meets Peru",
+    icon: "restaurant",
+    url: "https://offers.bluekarmasecrets.com/at/hiiragi-fusion",
+    sort: 3,
+    active: true,
+  },
+];
+
+/**
  * In-room telephone extension directory for Blue Karma Ubud. Non-interactive:
  * every tile is `display: true` (no link, no chevron) and shows the extension
  * number in a badge on the right — it is a reference card a guest reads from
@@ -1905,6 +1972,7 @@ const SEED: Record<string, SeedEntry> = {
   [wellness.slug]: { page: wellness, buttons: wellnessButtons },
   [secrets.slug]: { page: secrets, buttons: secretsButtons },
   [spas.slug]: { page: spas, buttons: spasButtons },
+  [bkRestaurants.slug]: { page: bkRestaurants, buttons: bkRestaurantsButtons },
   [extension.slug]: { page: extension, buttons: extensionButtons },
   [guestPref.slug]: { page: guestPref, buttons: guestPrefButtons },
   [villageExtension.slug]: { page: villageExtension, buttons: villageExtensionButtons },
